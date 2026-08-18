@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="../admin/dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge">Workspace</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar">US</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">User</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot"></span><span id="sidebar-user-role">Role</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Account</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#" onclick="window.history.back()" class="nav-link"><i class="nav-icon fas fa-arrow-left"></i><span class="nav-text">Back</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar">US</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">User</span>
+                <span class="user-meta-role" id="header-user-role">Role</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Account</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Profile Settings</span>
+            </div>
+            <h1 class="page-title">User Account Profile & Security</h1>
+            <p class="page-subtitle">Manage personal profile details, authentication credentials, and security preferences.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1.75rem;">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-user-gear" style="color:var(--primary);"></i> Account Details</h3>
+          </div>
+          <div class="card-body">
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="profile-full-name" value="Current User">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="profile-email" value="user@retainiq.ai">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Assigned Role</label>
+                <input type="text" class="form-control" id="profile-role" value="Role" readonly style="background:var(--surface-secondary);">
+              </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="showToast('success', 'Profile Updated', 'Your profile details have been saved.')"><i class="fas fa-save"></i> Save Profile Details</button>
+          </div>
+        </div>
+
+        <!-- Change Password Form -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-key" style="color:var(--primary);"></i> Security Credentials</h3>
+          </div>
+          <div class="card-body">
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label">Current Password</label>
+                <input type="password" class="form-control" placeholder="••••••••">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">New Password</label>
+                <input type="password" class="form-control" placeholder="••••••••">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Confirm New Password</label>
+                <input type="password" class="form-control" placeholder="••••••••">
+              </div>
+            </div>
+
+            <button class="btn btn-secondary" onclick="showToast('success', 'Password Updated', 'Your security password has been changed.')"><i class="fas fa-lock"></i> Update Password</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const session = RetainIQAuth.getCurrentSession();
+      if (session) {
+        document.getElementById("profile-full-name").value = session.name;
+        document.getElementById("profile-email").value = session.email;
+        document.getElementById("profile-role").value = session.roleName;
+      }
+    });
+  </script>
+</body>
+</html>

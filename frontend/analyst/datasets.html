@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dataset Management — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge" style="background:#f3e8ff; color:#7e22ce;">Analyst</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar" style="background:#7e22ce;">ER</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Dr. Elena Rostova</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot" style="background:#7e22ce;"></span><span id="sidebar-user-role">Data Analyst</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Data Science & ML</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">Analytics Overview</span></a></li>
+          <li class="nav-item"><a href="datasets.html" class="nav-link active"><i class="nav-icon fas fa-database"></i><span class="nav-text">Dataset Management</span></a></li>
+          <li class="nav-item"><a href="train-model.html" class="nav-link"><i class="nav-icon fas fa-microchip"></i><span class="nav-text">Train Model Wizard</span></a></li>
+          <li class="nav-item"><a href="evaluation.html" class="nav-link"><i class="nav-icon fas fa-chart-column"></i><span class="nav-text">Model Evaluation</span></a></li>
+          <li class="nav-item"><a href="feature-analysis.html" class="nav-link"><i class="nav-icon fas fa-network-wired"></i><span class="nav-text">Feature Importance</span></a></li>
+        </ul>
+
+        <div class="nav-group-title">Batch & Segmentation</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="bulk-prediction.html" class="nav-link"><i class="nav-icon fas fa-layer-group"></i><span class="nav-text">Bulk Prediction</span></a></li>
+          <li class="nav-item"><a href="segmentation.html" class="nav-link"><i class="nav-icon fas fa-cubes"></i><span class="nav-text">Customer Segments</span></a></li>
+          <li class="nav-item"><a href="model-history.html" class="nav-link"><i class="nav-icon fas fa-clock-rotate-left"></i><span class="nav-text">Model History</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search datasets...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar" style="background:#7e22ce;">ER</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Dr. Elena Rostova</span>
+                <span class="user-meta-role" id="header-user-role">Data Analyst</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Data Science</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Datasets</span>
+            </div>
+            <h1 class="page-title">Dataset Ingestion & Data Quality Validation</h1>
+            <p class="page-subtitle">Upload customer telemetry CSV datasets, execute schema checks, and validate feature distributions.</p>
+          </div>
+        </div>
+
+        <!-- Drag & Drop Upload Zone -->
+        <div class="card" style="margin-bottom:1.75rem; border:2px dashed var(--primary-100); text-align:center; padding:3rem 2rem;">
+          <div style="width:64px; height:64px; border-radius:50%; background:var(--primary-light); color:var(--primary); font-size:1.75rem; display:inline-flex; align-items:center; justify-content:center; margin-bottom:1rem;">
+            <i class="fas fa-cloud-arrow-up"></i>
+          </div>
+          <h3 style="font-size:1.25rem; font-weight:700; color:var(--text-primary); margin-bottom:0.35rem;">Upload Customer Dataset (CSV)</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:1.25rem;">Drag and drop your raw Telco subscriber CSV file here, or browse from your computer.</p>
+          
+          <input type="file" id="dataset-file-input" accept=".csv" style="display:none;" onchange="handleFileSelect(this)">
+          <button class="btn btn-primary" onclick="document.getElementById('dataset-file-input').click()"><i class="fas fa-folder-open"></i> Browse CSV File</button>
+          
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-top:1rem;">Supported format: Standard Telco Churn CSV (19 features + customerID)</div>
+        </div>
+
+        <!-- Selected File Status Card -->
+        <div class="card" id="file-status-card" style="display:none; margin-bottom:1.75rem;">
+          <div class="card-header">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <i class="fas fa-file-csv" style="font-size:1.75rem; color:var(--primary);"></i>
+              <div>
+                <strong id="file-name-display" style="font-size:1rem;">customers_august.csv</strong>
+                <div style="font-size:0.78rem; color:var(--text-muted);" id="file-meta-display">5.8 MB • 5,021 records</div>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="btn-validate-dataset" onclick="runDatasetValidation()"><i class="fas fa-microchip"></i> Validate Dataset</button>
+          </div>
+        </div>
+
+        <!-- Validation Results Card -->
+        <div class="card" id="validation-result-card" style="display:none;">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-shield-check" style="color:var(--success);"></i> Dataset Schema Validation Result</h3>
+            <span class="badge badge-success"><i class="fas fa-check"></i> Schema Verified</span>
+          </div>
+          <div class="card-body">
+            <div class="kpi-grid" style="margin-bottom:1.5rem;">
+              <div class="kpi-card" style="background:var(--surface-secondary);">
+                <div class="kpi-title">Total Rows</div>
+                <div class="kpi-value">5,021</div>
+              </div>
+              <div class="kpi-card" style="background:var(--success-bg);">
+                <div class="kpi-title">Valid Rows</div>
+                <div class="kpi-value" style="color:var(--success);">4,987</div>
+              </div>
+              <div class="kpi-card" style="background:var(--danger-bg);">
+                <div class="kpi-title">Invalid Rows</div>
+                <div class="kpi-value" style="color:var(--danger);">34</div>
+              </div>
+              <div class="kpi-card" style="background:var(--warning-bg);">
+                <div class="kpi-title">Missing Values</div>
+                <div class="kpi-value" style="color:var(--warning-text);">17</div>
+              </div>
+              <div class="kpi-card" style="background:var(--surface-secondary);">
+                <div class="kpi-title">Duplicates</div>
+                <div class="kpi-value">9</div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="font-size:0.88rem; color:var(--text-secondary);">
+                <i class="fas fa-info-circle" style="color:var(--primary); margin-right:0.35rem;"></i> Missing values imputed using median strategy; duplicates dropped automatically.
+              </div>
+              <a href="bulk-prediction.html" class="btn btn-primary btn-lg">Proceed to Bulk Prediction <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    function handleFileSelect(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        document.getElementById("file-name-display").innerText = file.name;
+        document.getElementById("file-meta-display").innerText = `${(file.size / 1024 / 1024).toFixed(2)} MB • Selected`;
+        document.getElementById("file-status-card").style.display = "block";
+      }
+    }
+
+    // Auto load demo file view
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("file-status-card").style.display = "block";
+    });
+
+    function runDatasetValidation() {
+      const btn = document.getElementById("btn-validate-dataset");
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Validating Schema...';
+
+      setTimeout(() => {
+        btn.style.display = "none";
+        document.getElementById("validation-result-card").style.display = "block";
+        showToast("success", "Dataset Validated", "5,021 records verified against Telco schema.");
+      }, 800);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetainIQ AI — Enterprise Churn Prediction & Retention Management</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body style="background: var(--background);">
+
+  <!-- Landing Navigation -->
+  <nav class="landing-nav">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+      <span class="brand-text">RetainIQ <span style="color:var(--primary); font-weight:800;">AI</span></span>
+      <span class="brand-badge">Enterprise</span>
+    </a>
+
+    <div class="landing-nav-links">
+      <a href="#home">Home</a>
+      <a href="#platform">Platform</a>
+      <a href="#prediction">AI Prediction</a>
+      <a href="#workflow">Retention Workflow</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#security">Security</a>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:0.75rem;">
+      <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+      <a href="login.html" class="btn btn-primary btn-sm">Explore Platform <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="landing-hero" id="home">
+    <div>
+      <div class="hero-badge">
+        <i class="fas fa-shield-halved"></i> Enterprise Churn Intelligence & Case Management
+      </div>
+      <h1 class="hero-title">
+        Turn Churn Predictions Into <span class="hero-title-highlight">Customer Retention Decisions</span>
+      </h1>
+      <p class="hero-description">
+        RetainIQ AI identifies customers at risk of leaving, prioritises retention opportunities, and empowers customer-success teams to take the right action at the right time before revenue churn occurs.
+      </p>
+      <div class="hero-buttons">
+        <a href="login.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-rocket"></i> Explore Live Platform
+        </a>
+        <a href="#platform" class="btn btn-secondary btn-lg">
+          <i class="fas fa-play-circle"></i> How It Works
+        </a>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:2rem; color:var(--text-secondary); font-size:0.85rem;">
+        <div><i class="fas fa-check" style="color:var(--success); margin-right:0.35rem;"></i> Multi-Model Voting Ensemble</div>
+        <div><i class="fas fa-check" style="color:var(--success); margin-right:0.35rem;"></i> Priority-Driven Queue</div>
+        <div><i class="fas fa-check" style="color:var(--success); margin-right:0.35rem;"></i> Role-Based Workflows</div>
+      </div>
+    </div>
+
+    <!-- Live Preview Metric Card -->
+    <div>
+      <div class="hero-preview-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+          <div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Live Intelligence Overview</div>
+            <div style="font-size:1.1rem; font-weight:700; color:var(--text-primary);">Q3 Retention Command Deck</div>
+          </div>
+          <span class="badge badge-success"><span class="status-dot status-dot-low"></span> Live Production Model</span>
+        </div>
+
+        <div class="hero-stat-row">
+          <div class="hero-stat-box">
+            <div class="hero-stat-num">7,043</div>
+            <div class="hero-stat-tag"><i class="fas fa-users" style="color:var(--primary);"></i> Active Customers Monitored</div>
+          </div>
+          <div class="hero-stat-box">
+            <div class="hero-stat-num" style="color:var(--critical);">26.5%</div>
+            <div class="hero-stat-tag"><i class="fas fa-triangle-exclamation" style="color:var(--critical);"></i> Average Churn Risk</div>
+          </div>
+          <div class="hero-stat-box">
+            <div class="hero-stat-num" style="color:var(--primary);">92.8%</div>
+            <div class="hero-stat-tag"><i class="fas fa-bullseye" style="color:var(--primary);"></i> Prediction Accuracy (ROC-AUC)</div>
+          </div>
+          <div class="hero-stat-box">
+            <div class="hero-stat-num" style="color:var(--success);">71.4%</div>
+            <div class="hero-stat-tag"><i class="fas fa-arrow-trend-up" style="color:var(--success);"></i> Retention Intervention Success</div>
+          </div>
+        </div>
+
+        <!-- Mini Preview Table -->
+        <div style="background:var(--surface-secondary); border-radius:var(--radius-md); padding:1rem;">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--text-primary); margin-bottom:0.6rem;">Critical Retention Priority Queue</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem 0; border-bottom:1px solid var(--border-light); font-size:0.82rem;">
+            <div><strong>Priya Sharma</strong> <span style="color:var(--text-muted);">(CUST-10842)</span></div>
+            <span class="badge badge-critical">92.4% Risk • CRITICAL</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem 0; font-size:0.82rem;">
+            <div><strong>Alexander Hayes</strong> <span style="color:var(--text-muted);">(CUST-10843)</span></div>
+            <span class="badge badge-critical">89.1% Risk • CRITICAL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Platform Core Capabilities -->
+  <section class="landing-section" id="platform">
+    <div class="section-header">
+      <div class="section-tag">Platform Architecture</div>
+      <h2 class="section-title">Beyond Simple Churn Prediction</h2>
+      <p class="section-desc">RetainIQ AI bridges the critical gap between machine learning intelligence and operational customer-retention execution.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-wrap"><i class="fas fa-brain"></i></div>
+        <h3 class="feature-title">AI Churn Prediction</h3>
+        <p class="feature-desc">Leverages an ensemble voting pipeline to score customer churn probability across 19 behavioral and contractual attributes.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap"><i class="fas fa-layer-group"></i></div>
+        <h3 class="feature-title">Intelligent Prioritisation</h3>
+        <p class="feature-desc">Combines churn likelihood with customer lifetime value to calculate priority scores, preventing valuable account attrition.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap"><i class="fas fa-briefcase"></i></div>
+        <h3 class="feature-title">Case Management</h3>
+        <p class="feature-desc">Transforms raw probability scores into structured operational retention cases with deadlines, statuses, and audit histories.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap"><i class="fas fa-wand-magic-sparkles"></i></div>
+        <h3 class="feature-title">Retention Recommendations</h3>
+        <p class="feature-desc">Prescribes tailored incentive offers, discount formulas, and contact playbooks specifically matched to root risk drivers.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap"><i class="fas fa-chart-line"></i></div>
+        <h3 class="feature-title">Performance Analytics</h3>
+        <p class="feature-desc">Measures operational retention funnels, agent resolution times, offer acceptance rates, and saved revenue over time.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap"><i class="fas fa-circle-nodes"></i></div>
+        <h3 class="feature-title">Explainable AI</h3>
+        <p class="feature-desc">Provides transparent factor breakdowns highlighting why a customer is at risk, empowering agents with contextual talking points.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Workflow Section -->
+  <section class="landing-section" id="workflow" style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="section-header">
+      <div class="section-tag">Operational Lifecycle</div>
+      <h2 class="section-title">End-to-End Retention Workflow</h2>
+      <p class="section-desc">From raw telemetry ingestion to verified customer retention, every step is coordinated through dedicated role interfaces.</p>
+    </div>
+
+    <div class="workflow-track">
+      <div class="workflow-node">
+        <div class="workflow-step-num">Step 01</div>
+        <div class="workflow-node-icon"><i class="fas fa-database"></i></div>
+        <div class="workflow-node-title">Customer Data</div>
+      </div>
+      <div class="workflow-node">
+        <div class="workflow-step-num">Step 02</div>
+        <div class="workflow-node-icon"><i class="fas fa-microchip"></i></div>
+        <div class="workflow-node-title">AI Prediction</div>
+      </div>
+      <div class="workflow-node">
+        <div class="workflow-step-num">Step 03</div>
+        <div class="workflow-node-icon"><i class="fas fa-shield-virus"></i></div>
+        <div class="workflow-node-title">Risk Analysis</div>
+      </div>
+      <div class="workflow-node">
+        <div class="workflow-step-num">Step 04</div>
+        <div class="workflow-node-icon"><i class="fas fa-ranking-star"></i></div>
+        <div class="workflow-node-title">Priority Score</div>
+      </div>
+      <div class="workflow-node">
+        <div class="workflow-step-num">Step 05</div>
+        <div class="workflow-node-icon"><i class="fas fa-user-tag"></i></div>
+        <div class="workflow-node-title">Case Assignment</div>
+      </div>
+      <div class="workflow-node">
+        <div class="workflow-step-num">Step 06</div>
+        <div class="workflow-node-icon"><i class="fas fa-gift"></i></div>
+        <div class="workflow-node-title">Retention Action</div>
+      </div>
+      <div class="workflow-node">
+        <div class="workflow-step-num">Step 07</div>
+        <div class="workflow-node-icon"><i class="fas fa-circle-check"></i></div>
+        <div class="workflow-node-title">Outcome Tracking</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="landing-cta-banner">
+    <h2 style="font-size:2.25rem; font-weight:800; margin-bottom:1rem; letter-spacing:-0.02em;">
+      Ready to Experience RetainIQ AI?
+    </h2>
+    <p style="font-size:1.05rem; color:#c7d2fe; max-width:600px; margin:0 auto 2rem auto;">
+      Sign in with our instant 1-click demo role accounts to explore the Super Admin, Manager, Analyst, Agent, and Auditor dashboards.
+    </p>
+    <a href="login.html" class="btn btn-primary btn-lg" style="background:#fff; color:var(--primary); font-weight:700;">
+      <i class="fas fa-arrow-right-to-bracket"></i> Launch Demo Workspace
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div style="max-width:1400px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem;">
+      <div class="brand-logo">
+        <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">RetainIQ <span style="color:var(--primary); font-weight:800;">AI</span></span>
+      </div>
+      <div>&copy; 2026 RetainIQ AI Platform. Enterprise Churn Intelligence System.</div>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="#security" style="color:var(--text-secondary);">Security</a>
+        <a href="#privacy" style="color:var(--text-secondary);">Privacy Policy</a>
+        <a href="login.html" style="color:var(--primary); font-weight:600;">Sign In</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/demo-data.js"></script>
+</body>
+</html>

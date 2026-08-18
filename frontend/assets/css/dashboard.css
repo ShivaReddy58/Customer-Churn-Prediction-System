@@ -1,0 +1,390 @@
+/* ==========================================================================
+   RetainIQ AI - Dashboard & Analytics Specific Styles
+   ========================================================================== */
+
+/* ==========================================================================
+   KPI Cards & Grids
+   ========================================================================== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.kpi-grid-6 {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.kpi-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.kpi-icon-primary { background: var(--primary-light); color: var(--primary); }
+.kpi-icon-critical { background: var(--critical-bg); color: var(--critical); }
+.kpi-icon-warning { background: var(--warning-bg); color: var(--warning); }
+.kpi-icon-success { background: var(--success-bg); color: var(--success); }
+.kpi-icon-info { background: var(--info-bg); color: var(--info); }
+
+.kpi-value {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.kpi-bottom {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.kpi-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+.kpi-change.positive { color: var(--success); }
+.kpi-change.negative { color: var(--danger); }
+.kpi-change.neutral { color: var(--text-muted); }
+
+/* ==========================================================================
+   Chart Grids & Containers
+   ========================================================================== */
+.chart-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.chart-grid-3 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.chart-grid-1-2 {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  max-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   3x3 Customer Retention Priority Matrix
+   ========================================================================== */
+.priority-matrix-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: 100px repeat(3, 1fr);
+  grid-template-rows: 40px repeat(3, 100px);
+  gap: 8px;
+  text-align: center;
+  align-items: center;
+}
+
+.matrix-header-cell {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.matrix-row-label {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: right;
+  padding-right: 0.75rem;
+  text-transform: uppercase;
+}
+
+.matrix-cell {
+  height: 100%;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  transition: transform var(--transition-fast);
+  cursor: pointer;
+}
+
+.matrix-cell:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-sm);
+}
+
+.matrix-cell-critical {
+  background: #fee2e2;
+  border: 2px solid #ef4444;
+  color: #991b1b;
+}
+
+.matrix-cell-high {
+  background: #ffedd5;
+  border: 2px solid #f97316;
+  color: #c2410c;
+}
+
+.matrix-cell-medium {
+  background: #fef3c7;
+  border: 2px solid #f59e0b;
+  color: #b45309;
+}
+
+.matrix-cell-low {
+  background: #dcfce7;
+  border: 2px solid #22c55e;
+  color: #15803d;
+}
+
+.matrix-cell-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.matrix-cell-count {
+  font-size: 0.75rem;
+  opacity: 0.85;
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   Two-Panel Case Assignment Layout
+   ========================================================================== */
+.assignment-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.agent-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color var(--transition-fast);
+}
+
+.agent-card:hover {
+  border-color: var(--primary);
+}
+
+.agent-info-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.agent-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.agent-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.agent-stat-item strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Retention Funnel Component
+   ========================================================================== */
+.funnel-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+
+.funnel-step {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.funnel-label {
+  width: 160px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.funnel-bar-wrapper {
+  flex: 1;
+  background: var(--surface-tertiary);
+  border-radius: var(--radius-full);
+  height: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.funnel-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.75rem;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.funnel-percentage {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  width: 60px;
+  text-align: right;
+}
+
+/* ==========================================================================
+   Confusion Matrix Visual
+   ========================================================================== */
+.confusion-matrix-grid {
+  display: grid;
+  grid-template-columns: 110px 1fr 1fr;
+  grid-template-rows: 40px 1fr 1fr;
+  gap: 8px;
+  text-align: center;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.cm-cell {
+  padding: 1.25rem 1rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cm-val {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cm-sub {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-top: 0.25rem;
+}
+
+.cm-true-neg { background: #f0fdf4; border: 2px solid #86efac; color: #166534; }
+.cm-true-pos { background: #ede9fe; border: 2px solid #c4b5fd; color: #5b21b6; }
+.cm-false-pos { background: #fff1f2; border: 2px solid #fecdd3; color: #9f1239; }
+.cm-false-neg { background: #fff7ed; border: 2px solid #fed7aa; color: #9a3412; }
+
+/* ==========================================================================
+   Responsible AI & Explainability Callouts
+   ========================================================================== */
+.ai-disclaimer-box {
+  background: var(--surface-secondary);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.ai-disclaimer-box i {
+  color: var(--primary);
+  font-size: 1.25rem;
+  margin-top: 2px;
+}
+
+.ai-disclaimer-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}

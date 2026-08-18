@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Completed Cases — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge" style="background:#dcfce7; color:#15803d;">Agent</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar" style="background:#10b981;">RK</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Rahul Kumar</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot" style="background:#10b981;"></span><span id="sidebar-user-role">Retention Agent (Tier A)</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">My Queue & Tasks</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">My Dashboard</span></a></li>
+          <li class="nav-item"><a href="customers.html" class="nav-link"><i class="nav-icon fas fa-address-card"></i><span class="nav-text">My Customers</span></a></li>
+          <li class="nav-item"><a href="cases.html" class="nav-link"><i class="nav-icon fas fa-briefcase"></i><span class="nav-text">Active Cases</span></a></li>
+          <li class="nav-item"><a href="followups.html" class="nav-link"><i class="nav-icon fas fa-calendar-check"></i><span class="nav-text">Follow-ups Today</span><span class="nav-badge badge-warning">2</span></a></li>
+          <li class="nav-item"><a href="completed.html" class="nav-link active"><i class="nav-icon fas fa-circle-check"></i><span class="nav-text">Completed Cases</span></a></li>
+          <li class="nav-item"><a href="notifications.html" class="nav-link"><i class="nav-icon fas fa-bell"></i><span class="nav-text">Notifications</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar" style="background:#10b981;">RK</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Rahul Kumar</span>
+                <span class="user-meta-role" id="header-user-role">Retention Agent</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Agent Workspace</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Completed Cases</span>
+            </div>
+            <h1 class="page-title">Resolved & Retained Case History</h1>
+            <p class="page-subtitle">Historical log of closed customer retention cases and accepted offers.</p>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Case ID</th>
+                <th>Customer</th>
+                <th>Priority</th>
+                <th>Accepted Offer</th>
+                <th>Resolution Outcome</th>
+                <th>Closed Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>CASE-098</code></td>
+                <td><strong>Devon Reed</strong></td>
+                <td><span class="badge badge-medium">MEDIUM</span></td>
+                <td>Annual Contract Saver (20% Off)</td>
+                <td><span class="badge badge-success"><i class="fas fa-check"></i> RETAINED</span></td>
+                <td style="font-size:0.8rem; color:var(--text-muted);">2026-08-16 16:20</td>
+              </tr>
+              <tr>
+                <td><code>CASE-094</code></td>
+                <td><strong>Grace Tanaka</strong></td>
+                <td><span class="badge badge-low">LOW</span></td>
+                <td>VIP Anniversary Reward Pass</td>
+                <td><span class="badge badge-success"><i class="fas fa-check"></i> RETAINED</span></td>
+                <td style="font-size:0.8rem; color:var(--text-muted);">2026-08-12 11:45</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

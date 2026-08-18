@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Dashboard — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge" style="background:#dcfce7; color:#15803d;">Agent</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar" style="background:#10b981;">RK</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Rahul Kumar</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot" style="background:#10b981;"></span><span id="sidebar-user-role">Retention Agent (Tier A)</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">My Queue & Tasks</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link active"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">My Dashboard</span></a></li>
+          <li class="nav-item"><a href="customers.html" class="nav-link"><i class="nav-icon fas fa-address-card"></i><span class="nav-text">My Customers</span></a></li>
+          <li class="nav-item"><a href="cases.html" class="nav-link"><i class="nav-icon fas fa-briefcase"></i><span class="nav-text">Active Cases</span></a></li>
+          <li class="nav-item"><a href="followups.html" class="nav-link"><i class="nav-icon fas fa-calendar-check"></i><span class="nav-text">Follow-ups Today</span><span class="nav-badge badge-warning">2</span></a></li>
+          <li class="nav-item"><a href="completed.html" class="nav-link"><i class="nav-icon fas fa-circle-check"></i><span class="nav-text">Completed Cases</span></a></li>
+          <li class="nav-item"><a href="notifications.html" class="nav-link"><i class="nav-icon fas fa-bell"></i><span class="nav-text">Notifications</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search assigned customers...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar" style="background:#10b981;">RK</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Rahul Kumar</span>
+                <span class="user-meta-role" id="header-user-role">Retention Specialist</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Agent Workspace</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Daily Briefing</span>
+            </div>
+            <h1 class="page-title">Good Morning, Rahul</h1>
+            <p class="page-subtitle">Here are your customer retention priorities and scheduled follow-ups for today.</p>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid kpi-grid-6">
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Assigned Cases</span>
+              <div class="kpi-icon kpi-icon-primary"><i class="fas fa-briefcase"></i></div>
+            </div>
+            <div class="kpi-value">8</div>
+            <div class="kpi-bottom"><span class="kpi-change neutral">Capacity 80%</span></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Critical Cases</span>
+              <div class="kpi-icon kpi-icon-critical"><i class="fas fa-triangle-exclamation"></i></div>
+            </div>
+            <div class="kpi-value" style="color:var(--critical);">3</div>
+            <div class="kpi-bottom"><span class="kpi-change negative">Immediate Action</span></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Follow-ups Today</span>
+              <div class="kpi-icon kpi-icon-warning"><i class="fas fa-clock"></i></div>
+            </div>
+            <div class="kpi-value" style="color:var(--warning-text);">2</div>
+            <div class="kpi-bottom"><span class="kpi-change neutral">Scheduled</span></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Overdue Calls</span>
+              <div class="kpi-icon kpi-icon-critical"><i class="fas fa-exclamation"></i></div>
+            </div>
+            <div class="kpi-value" style="color:var(--critical);">1</div>
+            <div class="kpi-bottom"><span class="kpi-change negative">Overdue</span></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Resolved Today</span>
+              <div class="kpi-icon kpi-icon-success"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="kpi-value" style="color:var(--success);">2</div>
+            <div class="kpi-bottom"><span class="kpi-change positive">Retained</span></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Success Rate</span>
+              <div class="kpi-icon kpi-icon-success"><i class="fas fa-arrow-trend-up"></i></div>
+            </div>
+            <div class="kpi-value" style="color:var(--success);">74%</div>
+            <div class="kpi-bottom"><span class="kpi-change positive">Tier A Average</span></div>
+          </div>
+        </div>
+
+        <!-- Priority Queue Table -->
+        <div class="table-container">
+          <div class="table-toolbar">
+            <div>
+              <h3 class="card-title"><i class="fas fa-list-check" style="color:var(--primary);"></i> My Priority Retention Queue</h3>
+              <p class="card-subtitle">Critical and High priority accounts assigned to your active queue</p>
+            </div>
+          </div>
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Customer Name</th>
+                <th>Churn Risk</th>
+                <th>Priority Score</th>
+                <th>Priority</th>
+                <th>Contact Deadline</th>
+                <th>Last Activity</th>
+                <th>Status</th>
+                <th style="text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="agent-queue-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const custs = await RetainIQApi.getCustomers();
+      const myAssigned = custs.filter(c => c.assignedAgent === "Rahul Kumar");
+
+      const tbody = document.getElementById("agent-queue-tbody");
+      if (tbody) {
+        tbody.innerHTML = myAssigned.map(c => `
+          <tr>
+            <td><code>${c.id}</code></td>
+            <td><strong>${c.name}</strong></td>
+            <td><strong style="color:var(--danger-text);">${c.churnProbability}%</strong></td>
+            <td>
+              <div style="font-weight:700; font-size:0.8rem; margin-bottom:2px;">${c.priorityScore} / 100</div>
+              <div class="progress-bar"><div class="progress-fill progress-critical" style="width:${c.priorityScore}%;"></div></div>
+            </td>
+            <td><span class="badge badge-${c.retentionPriority.toLowerCase()}">${c.retentionPriority}</span></td>
+            <td style="font-size:0.8rem; font-weight:600; color:var(--critical);">${c.suggestedDeadline}</td>
+            <td style="font-size:0.8rem; color:var(--text-muted);">${c.lastContact}</td>
+            <td><span class="badge badge-info">${c.caseStatus}</span></td>
+            <td style="text-align:right;">
+              <a href="../shared/customer-profile.html?id=${c.id}" class="btn btn-primary btn-sm">Open Customer 360 <i class="fas fa-arrow-right"></i></a>
+            </td>
+          </tr>
+        `).join("");
+      }
+    });
+  </script>
+</body>
+</html>

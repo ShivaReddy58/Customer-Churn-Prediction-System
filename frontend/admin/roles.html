@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roles & Permissions — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge">Admin</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar">SJ</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Sarah Jenkins</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot"></span><span id="sidebar-user-role">Super Admin</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Administration</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">Dashboard</span></a></li>
+          <li class="nav-item"><a href="users.html" class="nav-link"><i class="nav-icon fas fa-users-gear"></i><span class="nav-text">User Management</span></a></li>
+          <li class="nav-item"><a href="roles.html" class="nav-link active"><i class="nav-icon fas fa-shield-halved"></i><span class="nav-text">Roles & Permissions</span></a></li>
+          <li class="nav-item"><a href="departments.html" class="nav-link"><i class="nav-icon fas fa-building"></i><span class="nav-text">Departments</span></a></li>
+          <li class="nav-item"><a href="customers.html" class="nav-link"><i class="nav-icon fas fa-address-book"></i><span class="nav-text">Customers</span></a></li>
+        </ul>
+
+        <div class="nav-group-title">AI & Governance</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="models.html" class="nav-link"><i class="nav-icon fas fa-brain"></i><span class="nav-text">AI Models</span></a></li>
+          <li class="nav-item"><a href="settings.html" class="nav-link"><i class="nav-icon fas fa-sliders"></i><span class="nav-text">System Settings</span></a></li>
+          <li class="nav-item"><a href="audit-logs.html" class="nav-link"><i class="nav-icon fas fa-clipboard-list"></i><span class="nav-text">Audit Logs</span></a></li>
+          <li class="nav-item"><a href="reports.html" class="nav-link"><i class="nav-icon fas fa-file-invoice"></i><span class="nav-text">Reports</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar">SJ</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Sarah Jenkins</span>
+                <span class="user-meta-role" id="header-user-role">Super Admin</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Administration</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Roles & Permissions</span>
+            </div>
+            <h1 class="page-title">Role Access Hierarchy</h1>
+            <p class="page-subtitle">Configure module authorization matrices across 5 system authority levels.</p>
+          </div>
+        </div>
+
+        <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+          
+          <!-- Role 1 -->
+          <div class="card">
+            <div class="card-header" style="background:#f5f3ff;">
+              <div>
+                <h3 class="card-title" style="color:#6d28d9;"><i class="fas fa-crown"></i> SUPER ADMIN</h3>
+                <p class="card-subtitle">Level 1 • System Governance Authority</p>
+              </div>
+              <span class="badge badge-critical">Full Access</span>
+            </div>
+            <div class="card-body">
+              <ul style="display:flex; flex-direction:column; gap:0.6rem; font-size:0.88rem;">
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> User & Role Management</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> System Settings & Thresholds</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Customer & Case Management</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> AI Model Oversight & Deployment</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Full Security Audit Trails</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span style="font-size:0.78rem; color:var(--text-muted);">1 Active Account</span>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('info', 'Permissions Locked', 'Super Admin permissions are protected system defaults.')">Manage Matrix</button>
+            </div>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="card">
+            <div class="card-header" style="background:#f0f9ff;">
+              <div>
+                <h3 class="card-title" style="color:#0369a1;"><i class="fas fa-user-tie"></i> RETENTION MANAGER</h3>
+                <p class="card-subtitle">Level 2 • Operations & Assignments</p>
+              </div>
+              <span class="badge badge-info">Ops Lead</span>
+            </div>
+            <div class="card-body">
+              <ul style="display:flex; flex-direction:column; gap:0.6rem; font-size:0.88rem;">
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Customer Risk Queue & Priority Matrix</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Case Assignment (Agent Tiering)</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Retention Offers & Incentives Catalog</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Operational Analytics & Funnel</li>
+                <li style="color:var(--text-muted);"><i class="fas fa-times-circle"></i> Model Training & User Auth (Restricted)</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span style="font-size:0.78rem; color:var(--text-muted);">1 Active Account</span>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('success', 'Role Synchronized', 'Manager permissions active.')">Manage Matrix</button>
+            </div>
+          </div>
+
+          <!-- Role 3 -->
+          <div class="card">
+            <div class="card-header" style="background:#faf5ff;">
+              <div>
+                <h3 class="card-title" style="color:#7e22ce;"><i class="fas fa-chart-line"></i> DATA ANALYST</h3>
+                <p class="card-subtitle">Level 3 • Machine Learning & Datasets</p>
+              </div>
+              <span class="badge badge-info">Data Science</span>
+            </div>
+            <div class="card-body">
+              <ul style="display:flex; flex-direction:column; gap:0.6rem; font-size:0.88rem;">
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> CSV Dataset Ingestion & Validation</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Model Training & Confusion Matrix</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Bulk Churn Prediction Pipeline</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> SHAP Feature Importance Analysis</li>
+                <li style="color:var(--text-muted);"><i class="fas fa-times-circle"></i> Direct Case Assignment (Restricted)</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span style="font-size:0.78rem; color:var(--text-muted);">1 Active Account</span>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('success', 'Role Synchronized', 'Analyst permissions active.')">Manage Matrix</button>
+            </div>
+          </div>
+
+          <!-- Role 4 -->
+          <div class="card">
+            <div class="card-header" style="background:#f0fdf4;">
+              <div>
+                <h3 class="card-title" style="color:#15803d;"><i class="fas fa-headset"></i> RETENTION AGENT</h3>
+                <p class="card-subtitle">Level 4 • Customer Interventions</p>
+              </div>
+              <span class="badge badge-success">Frontline</span>
+            </div>
+            <div class="card-body">
+              <ul style="display:flex; flex-direction:column; gap:0.6rem; font-size:0.88rem;">
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Assigned Customer Priority Queue</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Record Customer Phone/Email Contact</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Schedule Follow-ups & Offer Delivery</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Update Case Status (Retained / Churned)</li>
+                <li style="color:var(--text-muted);"><i class="fas fa-times-circle"></i> System Settings & Admin (Restricted)</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span style="font-size:0.78rem; color:var(--text-muted);">5 Active Accounts</span>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('success', 'Role Synchronized', 'Agent permissions active.')">Manage Matrix</button>
+            </div>
+          </div>
+
+          <!-- Role 5 -->
+          <div class="card">
+            <div class="card-header" style="background:#f8fafc;">
+              <div>
+                <h3 class="card-title" style="color:#475569;"><i class="fas fa-file-shield"></i> AUDITOR / VIEWER</h3>
+                <p class="card-subtitle">Level 5 • Read-Only Compliance</p>
+              </div>
+              <span class="badge badge-neutral">Read-Only</span>
+            </div>
+            <div class="card-body">
+              <ul style="display:flex; flex-direction:column; gap:0.6rem; font-size:0.88rem;">
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Read-Only System Overview</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Compliance & Regulatory Reports</li>
+                <li style="color:var(--success);"><i class="fas fa-check-circle"></i> Immutable Security Audit Logs</li>
+                <li style="color:var(--text-muted);"><i class="fas fa-times-circle"></i> Write / Modify Actions (Disabled)</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span style="font-size:0.78rem; color:var(--text-muted);">1 Active Account</span>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('info', 'Read-Only Locked', 'Auditor profile is strictly read-only.')">Manage Matrix</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

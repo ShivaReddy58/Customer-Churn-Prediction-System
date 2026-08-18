@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Prediction — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="../admin/dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge">Workspace</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar">US</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">User</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot"></span><span id="sidebar-user-role">Role</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Navigation</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#" onclick="window.history.back()" class="nav-link"><i class="nav-icon fas fa-arrow-left"></i><span class="nav-text">Back</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar">US</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">User</span>
+                <span class="user-meta-role" id="header-user-role">Role</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Single Prediction</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Real-Time Scoring</span>
+            </div>
+            <h1 class="page-title">Real-Time Churn Risk Evaluator</h1>
+            <p class="page-subtitle">Input customer telemetry parameters to run instant ML inference using Voting Ensemble v4.2.0.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1.75rem;">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-microchip" style="color:var(--primary);"></i> Customer Telemetry Form</h3>
+          </div>
+          <div class="card-body">
+            <form id="single-pred-form" onsubmit="handleSinglePrediction(event)">
+              <div class="form-grid-4">
+                <div class="form-group">
+                  <label class="form-label">Tenure (Months)</label>
+                  <input type="number" class="form-control" id="p-tenure" value="2" min="0" max="100" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Contract Type</label>
+                  <select class="form-select" id="p-contract">
+                    <option value="Month-to-month" selected>Month-to-Month</option>
+                    <option value="One year">One Year</option>
+                    <option value="Two year">Two Year</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Monthly Charges ($)</label>
+                  <input type="number" step="0.01" class="form-control" id="p-monthly" value="89.85" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Total Charges ($)</label>
+                  <input type="number" step="0.01" class="form-control" id="p-total" value="179.70" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Internet Service</label>
+                  <select class="form-select" id="p-internet">
+                    <option value="Fiber optic" selected>Fiber Optic</option>
+                    <option value="DSL">DSL</option>
+                    <option value="No">No Internet</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Tech Support</label>
+                  <select class="form-select" id="p-tech">
+                    <option value="No" selected>No Tech Support</option>
+                    <option value="Yes">Yes</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Payment Method</label>
+                  <select class="form-select" id="p-payment">
+                    <option value="Electronic check" selected>Electronic Check</option>
+                    <option value="Bank transfer (automatic)">Bank Transfer</option>
+                    <option value="Credit card (automatic)">Credit Card</option>
+                    <option value="Mailed check">Mailed Check</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Paperless Billing</label>
+                  <select class="form-select" id="p-paperless">
+                    <option value="Yes" selected>Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-predict-submit"><i class="fas fa-bolt"></i> Run Real-Time ML Prediction</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Prediction Result Display Card -->
+        <div class="card" id="pred-result-card" style="display:none;">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-square-poll-vertical" style="color:var(--primary);"></i> Inference Result & Prescriptive Action</h3>
+          </div>
+          <div class="card-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; background:var(--danger-bg); padding:1.5rem; border-radius:var(--radius-lg); margin-bottom:1.5rem;">
+              <div>
+                <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:var(--danger-text);">Predicted Churn Probability</div>
+                <div style="font-size:2.5rem; font-weight:800; color:var(--critical);" id="res-prob-val">88.4%</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="badge badge-critical" style="font-size:1rem; padding:0.5rem 1rem;" id="res-risk-badge">CRITICAL RISK</span>
+                <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:0.35rem;">Priority Score: <strong id="res-score-val">96 / 100</strong></div>
+              </div>
+            </div>
+
+            <h4 style="font-size:1rem; font-weight:700; margin-bottom:0.5rem;">Top Risk Contributors:</h4>
+            <ul style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:1.25rem; padding-left:1.25rem;">
+              <li>Short Tenure (&lt;3 months) with Month-to-Month Contract</li>
+              <li>Fiber Optic line without Tech Support package</li>
+              <li>High Monthly Billing Rate ($89.85/mo)</li>
+            </ul>
+
+            <h4 style="font-size:1rem; font-weight:700; margin-bottom:0.5rem;">Recommended Retention Incentive:</h4>
+            <div style="padding:1rem; background:var(--primary-light); border:1px solid var(--primary-100); border-radius:var(--radius-md);">
+              <strong style="color:var(--text-primary);">Annual Contract Saver (20% Off Rate Lock)</strong>
+              <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:0.25rem;">Estimated Churn Probability Reduction: <strong>88.4% → 42.1%</strong></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    function handleSinglePrediction(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btn-predict-submit");
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating Voting Ensemble Weights...';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-bolt"></i> Run Real-Time ML Prediction';
+
+        const tenure = parseFloat(document.getElementById("p-tenure").value);
+        const contract = document.getElementById("p-contract").value;
+        const monthly = parseFloat(document.getElementById("p-monthly").value);
+
+        let prob = 70.0;
+        if (contract === "Month-to-month") prob += 15.0;
+        if (tenure < 6) prob += 10.0;
+        if (monthly > 70) prob += 5.0;
+
+        prob = Math.min(96.5, prob);
+
+        document.getElementById("res-prob-val").innerText = `${prob.toFixed(1)}%`;
+        document.getElementById("res-score-val").innerText = `${Math.round(prob * 1.05)} / 100`;
+        document.getElementById("pred-result-card").style.display = "block";
+
+        showToast("success", "Inference Complete", `Predicted Churn Risk: ${prob.toFixed(1)}%`);
+      }, 700);
+    }
+  </script>
+</body>
+</html>

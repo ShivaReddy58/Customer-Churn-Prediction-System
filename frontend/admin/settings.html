@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Configuration — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge">Admin</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar">SJ</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Sarah Jenkins</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot"></span><span id="sidebar-user-role">Super Admin</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Administration</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">Dashboard</span></a></li>
+          <li class="nav-item"><a href="users.html" class="nav-link"><i class="nav-icon fas fa-users-gear"></i><span class="nav-text">User Management</span></a></li>
+          <li class="nav-item"><a href="roles.html" class="nav-link"><i class="nav-icon fas fa-shield-halved"></i><span class="nav-text">Roles & Permissions</span></a></li>
+          <li class="nav-item"><a href="departments.html" class="nav-link"><i class="nav-icon fas fa-building"></i><span class="nav-text">Departments</span></a></li>
+          <li class="nav-item"><a href="customers.html" class="nav-link"><i class="nav-icon fas fa-address-book"></i><span class="nav-text">Customers</span></a></li>
+        </ul>
+
+        <div class="nav-group-title">AI & Governance</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="models.html" class="nav-link"><i class="nav-icon fas fa-brain"></i><span class="nav-text">AI Models</span></a></li>
+          <li class="nav-item"><a href="settings.html" class="nav-link active"><i class="nav-icon fas fa-sliders"></i><span class="nav-text">System Settings</span></a></li>
+          <li class="nav-item"><a href="audit-logs.html" class="nav-link"><i class="nav-icon fas fa-clipboard-list"></i><span class="nav-text">Audit Logs</span></a></li>
+          <li class="nav-item"><a href="reports.html" class="nav-link"><i class="nav-icon fas fa-file-invoice"></i><span class="nav-text">Reports</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar">SJ</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Sarah Jenkins</span>
+                <span class="user-meta-role" id="header-user-role">Super Admin</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Administration</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">System Settings</span>
+            </div>
+            <h1 class="page-title">Global Risk & Priority Threshold Configuration</h1>
+            <p class="page-subtitle">Adjust system parameters for churn risk classification, priority score weights, and notification triggers.</p>
+          </div>
+        </div>
+
+        <form id="settings-form">
+          <div class="chart-grid-2">
+            <!-- Risk Thresholds Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-gauge-high" style="color:var(--critical);"></i> Churn Risk Classification Thresholds</h3>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label class="form-label">Critical Risk Cutoff Probability (%)</label>
+                  <input type="number" class="form-control" value="85" min="70" max="95">
+                  <div class="form-hint">Probability ≥ 85% flags customer as Critical Risk requiring immediate Tier A intervention.</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">High Risk Cutoff Probability (%)</label>
+                  <input type="number" class="form-control" value="65" min="50" max="84">
+                  <div class="form-hint">Probability 65%–84% flags customer as High Risk.</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Medium Risk Cutoff Probability (%)</label>
+                  <input type="number" class="form-control" value="40" min="25" max="64">
+                  <div class="form-hint">Probability 40%–64% flags customer as Medium Risk.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Priority Weights Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-sliders" style="color:var(--primary);"></i> Priority Score Formula Weight Preview</h3>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label class="form-label">Churn Probability Weight (%)</label>
+                  <input type="number" class="form-control" value="45" min="0" max="100">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Customer Lifetime Value Weight (%)</label>
+                  <input type="number" class="form-control" value="30" min="0" max="100">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Contract Type Risk Weight (%)</label>
+                  <input type="number" class="form-control" value="15" min="0" max="100">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Payment Method Risk Weight (%)</label>
+                  <input type="number" class="form-control" value="10" min="0" max="100">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align:right; margin-top:1.5rem;">
+            <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-floppy-disk"></i> Save System Configuration</button>
+          </div>
+        </form>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    document.getElementById("settings-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await RetainIQApi.logAction("System Thresholds Updated", "Settings", "Critical=85%, High=65%");
+      showToast("success", "Configuration Saved", "System risk thresholds and priority formula weights have been updated.");
+    });
+  </script>
+</body>
+</html>

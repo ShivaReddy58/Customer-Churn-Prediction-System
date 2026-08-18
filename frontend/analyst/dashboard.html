@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyst Dashboard — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge" style="background:#f3e8ff; color:#7e22ce;">Analyst</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar" style="background:#7e22ce;">ER</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Dr. Elena Rostova</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot" style="background:#7e22ce;"></span><span id="sidebar-user-role">Data Analyst</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Data Science & ML</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link active"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">Analytics Overview</span></a></li>
+          <li class="nav-item"><a href="datasets.html" class="nav-link"><i class="nav-icon fas fa-database"></i><span class="nav-text">Dataset Management</span></a></li>
+          <li class="nav-item"><a href="train-model.html" class="nav-link"><i class="nav-icon fas fa-microchip"></i><span class="nav-text">Train Model Wizard</span></a></li>
+          <li class="nav-item"><a href="evaluation.html" class="nav-link"><i class="nav-icon fas fa-chart-column"></i><span class="nav-text">Model Evaluation</span></a></li>
+          <li class="nav-item"><a href="feature-analysis.html" class="nav-link"><i class="nav-icon fas fa-network-wired"></i><span class="nav-text">Feature Importance</span></a></li>
+        </ul>
+
+        <div class="nav-group-title">Batch & Segmentation</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="bulk-prediction.html" class="nav-link"><i class="nav-icon fas fa-layer-group"></i><span class="nav-text">Bulk Prediction</span></a></li>
+          <li class="nav-item"><a href="segmentation.html" class="nav-link"><i class="nav-icon fas fa-cubes"></i><span class="nav-text">Customer Segments</span></a></li>
+          <li class="nav-item"><a href="model-history.html" class="nav-link"><i class="nav-icon fas fa-clock-rotate-left"></i><span class="nav-text">Model History</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search datasets, models...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar" style="background:#7e22ce;">ER</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Dr. Elena Rostova</span>
+                <span class="user-meta-role" id="header-user-role">Data Analyst</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Data Science</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Analytics Overview</span>
+            </div>
+            <h1 class="page-title">Machine Learning Analytics Dashboard</h1>
+            <p class="page-subtitle">Model metrics, dataset health, feature attribution weights, and batch prediction throughput.</p>
+          </div>
+          <div class="page-actions">
+            <a href="train-model.html" class="btn btn-primary"><i class="fas fa-microchip"></i> Train New Model</a>
+            <a href="bulk-prediction.html" class="btn btn-secondary"><i class="fas fa-layer-group"></i> Bulk Scoring</a>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid kpi-grid-6">
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Active Model</span>
+              <div class="kpi-icon kpi-icon-primary"><i class="fas fa-brain"></i></div>
+            </div>
+            <div class="kpi-value" style="font-size:1.35rem;">Voting Ensemble</div>
+            <div class="kpi-bottom"><span class="kpi-change positive">v4.2.0 Deployed</span></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Model Accuracy</span>
+              <div class="kpi-icon kpi-icon-success"><i class="fas fa-bullseye"></i></div>
+            </div>
+            <div class="kpi-value" style="color:var(--success);">92.8%</div>
+            <div class="kpi-bottom"><span class="kpi-change positive">+1.4% vs v3.1</span></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">ROC-AUC Score</span>
+              <div class="kpi-icon kpi-icon-primary"><i class="fas fa-chart-line"></i></div>
+            </div>
+            <div class="kpi-value" style="color:var(--primary);">0.946</div>
+            <div class="kpi-bottom"><span class="kpi-change positive">Excellent Fit</span></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Customers Scored</span>
+              <div class="kpi-icon kpi-icon-info"><i class="fas fa-users"></i></div>
+            </div>
+            <div class="kpi-value">7,043</div>
+            <div class="kpi-bottom"><span class="kpi-change neutral">Telco Dataset</span></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">F1-Score</span>
+              <div class="kpi-icon kpi-icon-warning"><i class="fas fa-scale-balanced"></i></div>
+            </div>
+            <div class="kpi-value">90.5%</div>
+            <div class="kpi-bottom"><span class="kpi-change positive">SMOTE Balanced</span></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Last Training</span>
+              <div class="kpi-icon kpi-icon-info"><i class="fas fa-calendar"></i></div>
+            </div>
+            <div class="kpi-value" style="font-size:1.25rem;">Aug 01</div>
+            <div class="kpi-bottom"><span class="kpi-change neutral">17 days ago</span></div>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="chart-grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fas fa-network-wired" style="color:var(--primary);"></i> Feature Importance (SHAP Relative Weights)</h3>
+            </div>
+            <div class="card-body">
+              <div class="chart-wrapper">
+                <canvas id="analyst-feature-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fas fa-chart-column" style="color:var(--success);"></i> Model Version Evaluation Benchmark</h3>
+            </div>
+            <div class="card-body">
+              <div class="chart-wrapper">
+                <canvas id="analyst-eval-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-disclaimer-box">
+          <i class="fas fa-scale-balanced"></i>
+          <div class="ai-disclaimer-text">
+            <strong>Responsible AI Notice:</strong> SHAP feature weights represent model correlation influence and should be interpreted as decision-support indicators rather than direct causation.
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      RetainIQCharts.createFeatureImportanceChart("analyst-feature-chart");
+      RetainIQCharts.createModelComparisonChart("analyst-eval-chart");
+    });
+  </script>
+</body>
+</html>

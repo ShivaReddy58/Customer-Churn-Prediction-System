@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Train Model Wizard — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge" style="background:#f3e8ff; color:#7e22ce;">Analyst</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar" style="background:#7e22ce;">ER</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Dr. Elena Rostova</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot" style="background:#7e22ce;"></span><span id="sidebar-user-role">Data Analyst</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Data Science & ML</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">Analytics Overview</span></a></li>
+          <li class="nav-item"><a href="datasets.html" class="nav-link"><i class="nav-icon fas fa-database"></i><span class="nav-text">Dataset Management</span></a></li>
+          <li class="nav-item"><a href="train-model.html" class="nav-link active"><i class="nav-icon fas fa-microchip"></i><span class="nav-text">Train Model Wizard</span></a></li>
+          <li class="nav-item"><a href="evaluation.html" class="nav-link"><i class="nav-icon fas fa-chart-column"></i><span class="nav-text">Model Evaluation</span></a></li>
+          <li class="nav-item"><a href="feature-analysis.html" class="nav-link"><i class="nav-icon fas fa-network-wired"></i><span class="nav-text">Feature Importance</span></a></li>
+        </ul>
+
+        <div class="nav-group-title">Batch & Segmentation</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="bulk-prediction.html" class="nav-link"><i class="nav-icon fas fa-layer-group"></i><span class="nav-text">Bulk Prediction</span></a></li>
+          <li class="nav-item"><a href="segmentation.html" class="nav-link"><i class="nav-icon fas fa-cubes"></i><span class="nav-text">Customer Segments</span></a></li>
+          <li class="nav-item"><a href="model-history.html" class="nav-link"><i class="nav-icon fas fa-clock-rotate-left"></i><span class="nav-text">Model History</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar" style="background:#7e22ce;">ER</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Dr. Elena Rostova</span>
+                <span class="user-meta-role" id="header-user-role">Data Analyst</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Data Science</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Train Model</span>
+            </div>
+            <h1 class="page-title">Machine Learning Training Wizard</h1>
+            <p class="page-subtitle">Configure classifier hyper-parameters, SMOTE class balancing, and training pipelines.</p>
+          </div>
+        </div>
+
+        <!-- Model Selection Cards -->
+        <div style="margin-bottom:1.5rem;">
+          <h3 style="font-size:1.1rem; font-weight:700; color:var(--text-primary); margin-bottom:1rem;">1. Select Model Architecture</h3>
+          <div class="features-grid" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="card card-hover" style="border:2px solid var(--primary); background:var(--primary-light);">
+              <div class="card-body">
+                <span class="badge badge-primary" style="margin-bottom:0.5rem;">Recommended</span>
+                <h4 style="font-size:1rem; font-weight:700;">Voting Ensemble</h4>
+                <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.25rem;">Combines RF + GB + LR using weighted soft-voting probability consensus.</p>
+              </div>
+            </div>
+
+            <div class="card card-hover">
+              <div class="card-body">
+                <span class="badge badge-neutral" style="margin-bottom:0.5rem;">Tree Ensemble</span>
+                <h4 style="font-size:1rem; font-weight:700;">Gradient Boosting</h4>
+                <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.25rem;">XGBoost-style sequential boosting for complex non-linear churn features.</p>
+              </div>
+            </div>
+
+            <div class="card card-hover">
+              <div class="card-body">
+                <span class="badge badge-neutral" style="margin-bottom:0.5rem;">Bagging</span>
+                <h4 style="font-size:1rem; font-weight:700;">Random Forest</h4>
+                <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.25rem;">Multi-tree bagging ensemble robust against feature correlation noise.</p>
+              </div>
+            </div>
+
+            <div class="card card-hover">
+              <div class="card-body">
+                <span class="badge badge-neutral" style="margin-bottom:0.5rem;">Linear</span>
+                <h4 style="font-size:1rem; font-weight:700;">Logistic Regression</h4>
+                <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.25rem;">Interpretable baseline linear classification model.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hyperparameter Form -->
+        <div class="card" style="margin-bottom:1.75rem;">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-sliders" style="color:var(--primary);"></i> 2. Pipeline Hyperparameters & Preprocessing</h3>
+          </div>
+          <div class="card-body">
+            <div class="form-grid-4">
+              <div class="form-group">
+                <label class="form-label">Train / Test Split</label>
+                <select class="form-select">
+                  <option value="80/20">80% Train / 20% Test</option>
+                  <option value="75/25">75% Train / 25% Test</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Class Balancing (SMOTE)</label>
+                <select class="form-select">
+                  <option value="SMOTE">SMOTE Synthetic Oversampling</option>
+                  <option value="None">None (Unbalanced Dataset)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Cross-Validation Folds</label>
+                <select class="form-select">
+                  <option value="5">5-Fold Stratified CV</option>
+                  <option value="10">10-Fold Stratified CV</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Scaling & Encoding</label>
+                <select class="form-select">
+                  <option value="StandardScaler">StandardScaler + OneHotEncoder</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-lg" id="btn-start-training" onclick="triggerTrainingProgress()"><i class="fas fa-play"></i> Start Model Training Pipeline</button>
+          </div>
+        </div>
+
+        <!-- Training Progress Animated Box -->
+        <div class="card" id="training-progress-card" style="display:none;">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-spinner fa-spin" style="color:var(--primary);"></i> Training Pipeline Executing...</h3>
+          </div>
+          <div class="card-body">
+            <div style="display:flex; flex-direction:column; gap:0.85rem;" id="progress-steps-list">
+              <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.9rem;" id="step-1"><i class="fas fa-circle-notch fa-spin" style="color:var(--primary);"></i> Preprocessing Telco Dataset & Dropping Duplicates</div>
+              <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.9rem; opacity:0.5;" id="step-2"><i class="far fa-circle"></i> One-Hot Encoding Categorical Service Attributes</div>
+              <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.9rem; opacity:0.5;" id="step-3"><i class="far fa-circle"></i> Applying SMOTE Class Balancing to Training Split</div>
+              <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.9rem; opacity:0.5;" id="step-4"><i class="far fa-circle"></i> Training Soft-Voting Ensemble (Random Forest + Gradient Boosting + Logistic Regression)</div>
+              <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.9rem; opacity:0.5;" id="step-5"><i class="far fa-circle"></i> Computing Confusion Matrix, ROC-AUC Curves & SHAP Feature Weights</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    function triggerTrainingProgress() {
+      document.getElementById("btn-start-training").disabled = true;
+      document.getElementById("training-progress-card").style.display = "block";
+
+      const s1 = document.getElementById("step-1");
+      const s2 = document.getElementById("step-2");
+      const s3 = document.getElementById("step-3");
+      const s4 = document.getElementById("step-4");
+      const s5 = document.getElementById("step-5");
+
+      setTimeout(() => {
+        s1.innerHTML = '<i class="fas fa-check-circle" style="color:var(--success);"></i> Preprocessing Telco Dataset Complete';
+        s2.style.opacity = "1";
+        s2.innerHTML = '<i class="fas fa-circle-notch fa-spin" style="color:var(--primary);"></i> One-Hot Encoding Categorical Attributes...';
+      }, 700);
+
+      setTimeout(() => {
+        s2.innerHTML = '<i class="fas fa-check-circle" style="color:var(--success);"></i> One-Hot Encoding Complete';
+        s3.style.opacity = "1";
+        s3.innerHTML = '<i class="fas fa-circle-notch fa-spin" style="color:var(--primary);"></i> Applying SMOTE Class Balancing...';
+      }, 1400);
+
+      setTimeout(() => {
+        s3.innerHTML = '<i class="fas fa-check-circle" style="color:var(--success);"></i> SMOTE Class Balancing Complete';
+        s4.style.opacity = "1";
+        s4.innerHTML = '<i class="fas fa-circle-notch fa-spin" style="color:var(--primary);"></i> Training Voting Ensemble...';
+      }, 2100);
+
+      setTimeout(() => {
+        s4.innerHTML = '<i class="fas fa-check-circle" style="color:var(--success);"></i> Training Voting Ensemble Complete';
+        s5.style.opacity = "1";
+        s5.innerHTML = '<i class="fas fa-circle-notch fa-spin" style="color:var(--primary);"></i> Computing ROC-AUC & Confusion Matrix...';
+      }, 2800);
+
+      setTimeout(() => {
+        s5.innerHTML = '<i class="fas fa-check-circle" style="color:var(--success);"></i> Evaluation Benchmark Complete';
+        showToast("success", "Training Completed", "Voting Ensemble v4.3 trained successfully (93.1% Accuracy).");
+        setTimeout(() => {
+          window.location.href = "evaluation.html";
+        }, 1000);
+      }, 3500);
+    }
+  </script>
+</body>
+</html>

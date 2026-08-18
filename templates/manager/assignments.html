@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Assignment — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge">Manager</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar">MV</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Marcus Vance</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot"></span><span id="sidebar-user-role">Retention Manager</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Operations</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">Dashboard</span></a></li>
+          <li class="nav-item"><a href="risk-queue.html" class="nav-link"><i class="nav-icon fas fa-triangle-exclamation" style="color:var(--critical);"></i><span class="nav-text">Risk Queue</span><span class="nav-badge badge-critical">241</span></a></li>
+          <li class="nav-item"><a href="customers.html" class="nav-link"><i class="nav-icon fas fa-users"></i><span class="nav-text">Customers</span></a></li>
+          <li class="nav-item"><a href="cases.html" class="nav-link"><i class="nav-icon fas fa-briefcase"></i><span class="nav-text">Retention Cases</span></a></li>
+          <li class="nav-item"><a href="assignments.html" class="nav-link active"><i class="nav-icon fas fa-user-check"></i><span class="nav-text">Case Assignment</span></a></li>
+        </ul>
+
+        <div class="nav-group-title">Team & Analytics</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="agents.html" class="nav-link"><i class="nav-icon fas fa-headset"></i><span class="nav-text">Retention Agents</span></a></li>
+          <li class="nav-item"><a href="offers.html" class="nav-link"><i class="nav-icon fas fa-tags"></i><span class="nav-text">Offers Catalog</span></a></li>
+          <li class="nav-item"><a href="followups.html" class="nav-link"><i class="nav-icon fas fa-calendar-check"></i><span class="nav-text">Follow-ups</span></a></li>
+          <li class="nav-item"><a href="analytics.html" class="nav-link"><i class="nav-icon fas fa-chart-line"></i><span class="nav-text">Analytics</span></a></li>
+          <li class="nav-item"><a href="reports.html" class="nav-link"><i class="nav-icon fas fa-file-invoice"></i><span class="nav-text">Reports</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar">MV</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Marcus Vance</span>
+                <span class="user-meta-role" id="header-user-role">Retention Manager</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Operations</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Case Assignment</span>
+            </div>
+            <h1 class="page-title">Intelligent Agent Load Balancing</h1>
+            <p class="page-subtitle">Match unassigned at-risk accounts with tier-compatible retention specialists based on workload capacity.</p>
+          </div>
+        </div>
+
+        <!-- Two-Panel Split Screen -->
+        <div class="assignment-layout">
+          <!-- Left Panel: Unassigned Cases -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title"><i class="fas fa-clock" style="color:var(--critical);"></i> Unassigned Retention Cases</h3>
+                <p class="card-subtitle">Select a case to assign to a retention specialist</p>
+              </div>
+              <span class="badge badge-critical" id="unassigned-count-badge">5 Pending</span>
+            </div>
+            <div class="card-body" style="padding:0;">
+              <div id="unassigned-cases-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Available Agents -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title"><i class="fas fa-headset" style="color:var(--primary);"></i> Available Retention Specialists</h3>
+                <p class="card-subtitle">Agent tier ratings, active capacity, and success rates</p>
+              </div>
+              <span class="badge badge-primary">5 Active Agents</span>
+            </div>
+            <div class="card-body" style="background:var(--surface-secondary);">
+              <div id="agents-assignment-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    let selectedCaseId = null;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      renderUnassignedList();
+      renderAgentsList();
+    });
+
+    async function renderUnassignedList() {
+      const custs = await RetainIQApi.getCustomers();
+      const unassigned = custs.filter(c => !c.assignedAgent || c.assignedAgent === "Unassigned");
+      const listEl = document.getElementById("unassigned-cases-list");
+      document.getElementById("unassigned-count-badge").innerText = `${unassigned.length} Pending`;
+
+      if (unassigned.length === 0) {
+        listEl.innerHTML = `<div class="empty-state"><div class="empty-state-title">All Cases Assigned!</div><div class="empty-state-desc">There are currently no unassigned customer cases pending load balancing.</div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = unassigned.map(c => `
+        <div class="unassigned-item" id="case-item-${c.id}" onclick="selectCase('${c.id}')" style="padding:1.25rem; border-bottom:1px solid var(--border-light); cursor:pointer; transition:background 0.15s ease;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+            <strong>${c.name} <span style="color:var(--text-muted); font-weight:400;">(${c.id})</span></strong>
+            <span class="badge badge-${c.retentionPriority.toLowerCase()}">${c.retentionPriority}</span>
+          </div>
+          <div style="font-size:0.82rem; color:var(--text-secondary); display:flex; gap:1rem;">
+            <span>Churn Risk: <strong style="color:var(--critical);">${c.churnProbability}%</strong></span>
+            <span>Value: <strong>${c.customerValue}</strong></span>
+            <span>Contract: <strong>${c.contract}</strong></span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectCase(id) {
+      selectedCaseId = id;
+      document.querySelectorAll(".unassigned-item").forEach(el => el.style.background = "");
+      const selectedEl = document.getElementById(`case-item-${id}`);
+      if (selectedEl) selectedEl.style.background = "var(--primary-light)";
+      showToast("info", "Case Selected", `Select an agent on the right panel to complete assignment for ${id}.`);
+    }
+
+    async function renderAgentsList() {
+      const users = await RetainIQApi.getUsers();
+      const agents = users.filter(u => u.role === "RETENTION_AGENT");
+      const listEl = document.getElementById("agents-assignment-list");
+
+      listEl.innerHTML = agents.map(a => `
+        <div class="agent-card">
+          <div class="agent-info-left">
+            <div class="agent-avatar">${a.avatar || 'AG'}</div>
+            <div>
+              <div style="font-weight:700; font-size:0.95rem; color:var(--text-primary);">${a.name}</div>
+              <div style="display:flex; gap:0.4rem; align-items:center; margin-top:0.25rem;">
+                <span class="badge badge-${a.priorityTier === 'Tier A' ? 'tier-a' : (a.priorityTier === 'Tier B' ? 'tier-b' : 'tier-c')}">${a.priorityTier}</span>
+                <span style="font-size:0.75rem; color:var(--text-muted);">${a.department}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="agent-stats">
+            <div class="agent-stat-item">
+              <div>Active Cases</div>
+              <strong>${a.activeCases || 6} / 12</strong>
+            </div>
+            <div class="agent-stat-item">
+              <div>Capacity</div>
+              <strong>${a.capacity || 70}%</strong>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="assignSelectedCaseToAgent('${a.id}', '${a.name}')">
+              <i class="fas fa-user-plus"></i> Assign Case
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function assignSelectedCaseToAgent(agentId, agentName) {
+      if (!selectedCaseId) {
+        showToast("warning", "No Case Selected", "Please click an unassigned case from the left panel first.");
+        return;
+      }
+
+      const customers = await RetainIQApi.getCustomers();
+      const targetCust = customers.find(c => c.id === selectedCaseId);
+      if (targetCust) {
+        targetCust.assignedAgent = agentName;
+        targetCust.assignedAgentId = agentId;
+        targetCust.caseStatus = "ASSIGNED";
+        localStorage.setItem("retainiq_customers", JSON.stringify(customers));
+
+        await RetainIQApi.logAction("Case Assigned", "Case Management", `${selectedCaseId} -> ${agentName}`);
+        showToast("success", "Case Assigned", `${targetCust.name} (${targetCust.id}) has been assigned to ${agentName}.`);
+
+        selectedCaseId = null;
+        renderUnassignedList();
+      }
+    }
+  </script>
+</body>
+</html>

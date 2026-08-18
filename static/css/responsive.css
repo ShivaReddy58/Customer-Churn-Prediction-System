@@ -1,0 +1,173 @@
+/* ==========================================================================
+   RetainIQ AI - Responsive Design & Media Queries
+   ========================================================================== */
+
+/* Laptop & Medium Screens (Max 1280px) */
+@media (max-width: 1280px) {
+  .kpi-grid-6 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .chart-grid-3,
+  .chart-grid-1-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .assignment-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .workflow-track {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tablet Screens (Max 1024px) */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 240px;
+  }
+
+  .chart-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-hero {
+    grid-template-columns: 1fr;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-preview-card {
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .auth-container {
+    flex-direction: column;
+  }
+
+  .auth-visual-panel {
+    padding: 2.5rem 2rem;
+    min-height: 280px;
+  }
+
+  .auth-visual-desc,
+  .auth-feature-list {
+    display: none;
+  }
+}
+
+/* Small Tablets & Mobile (Max 768px) */
+@media (max-width: 768px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+    box-shadow: var(--shadow-xl);
+  }
+
+  .app-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .app-main {
+    margin-left: 0 !important;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .header-search {
+    display: none;
+  }
+
+  .app-content {
+    padding: 1.25rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .page-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .kpi-grid,
+  .kpi-grid-6 {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-track {
+    grid-template-columns: 1fr;
+  }
+
+  .matrix-grid {
+    grid-template-columns: 80px repeat(3, 1fr);
+    font-size: 0.75rem;
+  }
+
+  .table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .table-search-box {
+    width: 100%;
+  }
+
+  .table-filters {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .landing-nav-links {
+    display: none;
+  }
+
+  .landing-nav {
+    padding: 1rem 1.5rem;
+  }
+
+  .landing-cta-banner {
+    margin: 2rem 1rem;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+  }
+}
+
+/* Extra Small Phones (Max 480px) */
+@media (max-width: 480px) {
+  .user-meta {
+    display: none;
+  }
+
+  .modal-dialog {
+    margin: 0.5rem;
+    max-height: 95vh;
+  }
+
+  .hero-stat-row {
+    grid-template-columns: 1fr;
+  }
+}

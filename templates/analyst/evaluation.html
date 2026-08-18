@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Evaluation — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge" style="background:#f3e8ff; color:#7e22ce;">Analyst</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar" style="background:#7e22ce;">ER</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Dr. Elena Rostova</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot" style="background:#7e22ce;"></span><span id="sidebar-user-role">Data Analyst</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Data Science & ML</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">Analytics Overview</span></a></li>
+          <li class="nav-item"><a href="datasets.html" class="nav-link"><i class="nav-icon fas fa-database"></i><span class="nav-text">Dataset Management</span></a></li>
+          <li class="nav-item"><a href="train-model.html" class="nav-link"><i class="nav-icon fas fa-microchip"></i><span class="nav-text">Train Model Wizard</span></a></li>
+          <li class="nav-item"><a href="evaluation.html" class="nav-link active"><i class="nav-icon fas fa-chart-column"></i><span class="nav-text">Model Evaluation</span></a></li>
+          <li class="nav-item"><a href="feature-analysis.html" class="nav-link"><i class="nav-icon fas fa-network-wired"></i><span class="nav-text">Feature Importance</span></a></li>
+        </ul>
+
+        <div class="nav-group-title">Batch & Segmentation</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="bulk-prediction.html" class="nav-link"><i class="nav-icon fas fa-layer-group"></i><span class="nav-text">Bulk Prediction</span></a></li>
+          <li class="nav-item"><a href="segmentation.html" class="nav-link"><i class="nav-icon fas fa-cubes"></i><span class="nav-text">Customer Segments</span></a></li>
+          <li class="nav-item"><a href="model-history.html" class="nav-link"><i class="nav-icon fas fa-clock-rotate-left"></i><span class="nav-text">Model History</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar" style="background:#7e22ce;">ER</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Dr. Elena Rostova</span>
+                <span class="user-meta-role" id="header-user-role">Data Analyst</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Data Science</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Model Evaluation</span>
+            </div>
+            <h1 class="page-title">Voting Ensemble Evaluation & Confusion Matrix</h1>
+            <p class="page-subtitle">Detailed evaluation metrics for Voting Ensemble v4.2.0 trained on test split.</p>
+          </div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="kpi-grid" style="grid-template-columns: repeat(5, 1fr);">
+          <div class="kpi-card" style="background:var(--surface);">
+            <div class="kpi-title">Accuracy</div>
+            <div class="kpi-value" style="color:var(--success);">92.8%</div>
+            <div class="kpi-bottom"><span class="kpi-change positive">Overall Correct</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">Precision</div>
+            <div class="kpi-value">91.4%</div>
+            <div class="kpi-bottom"><span class="kpi-change positive">Low False Positives</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">Recall</div>
+            <div class="kpi-value" style="color:var(--primary);">89.7%</div>
+            <div class="kpi-bottom"><span class="kpi-change positive">Catches 90% Churners</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">F1-Score</div>
+            <div class="kpi-value">90.5%</div>
+            <div class="kpi-bottom"><span class="kpi-change neutral">Harmonic Mean</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">ROC-AUC</div>
+            <div class="kpi-value" style="color:var(--primary);">0.946</div>
+            <div class="kpi-bottom"><span class="kpi-change positive">High Discriminative</span></div>
+          </div>
+        </div>
+
+        <!-- 2x2 Confusion Matrix Visual -->
+        <div class="card" style="margin-bottom:1.75rem;">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-table-cells" style="color:var(--primary);"></i> 2×2 Confusion Matrix Visual</h3>
+            <span class="badge badge-neutral">1,361 Test Samples</span>
+          </div>
+          <div class="card-body">
+            <div class="confusion-matrix-grid">
+              <div style="font-weight:700; font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); align-self:center;">Actual / Predicted</div>
+              <div style="font-weight:700; font-size:0.8rem; color:var(--text-secondary);">Predicted Stay</div>
+              <div style="font-weight:700; font-size:0.8rem; color:var(--text-secondary);">Predicted Churn</div>
+
+              <div style="font-weight:700; font-size:0.8rem; color:var(--text-secondary); text-align:right; padding-right:0.5rem; align-self:center;">Actual Stay</div>
+              <div class="cm-cell cm-true-neg">
+                <div class="cm-val">812</div>
+                <div class="cm-sub">True Negative (TN)</div>
+              </div>
+              <div class="cm-cell cm-false-pos">
+                <div class="cm-val">92</div>
+                <div class="cm-sub">False Positive (FP)</div>
+              </div>
+
+              <div style="font-weight:700; font-size:0.8rem; color:var(--text-secondary); text-align:right; padding-right:0.5rem; align-self:center;">Actual Churn</div>
+              <div class="cm-cell cm-false-neg">
+                <div class="cm-val">71</div>
+                <div class="cm-sub">False Negative (FN)</div>
+              </div>
+              <div class="cm-cell cm-true-pos">
+                <div class="cm-val">386</div>
+                <div class="cm-sub">True Positive (TP)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Model Comparison Table -->
+        <div class="table-container">
+          <div class="table-toolbar">
+            <h3 class="card-title"><i class="fas fa-list-ol" style="color:var(--primary);"></i> Model Architecture Comparison Table</h3>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Model Architecture</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+                <th>ROC-AUC</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Voting Ensemble (RF + GB + LR)</strong></td>
+                <td><strong>92.8%</strong></td>
+                <td>91.4%</td>
+                <td><strong style="color:var(--success);">89.7%</strong></td>
+                <td>90.5%</td>
+                <td><strong style="color:var(--primary);">0.946</strong></td>
+                <td><span class="badge badge-success">Active Production</span></td>
+              </tr>
+              <tr>
+                <td><strong>Gradient Boosting Classifier</strong></td>
+                <td>90.5%</td>
+                <td>88.2%</td>
+                <td>87.6%</td>
+                <td>87.9%</td>
+                <td>0.928</td>
+                <td><span class="badge badge-info">Candidate</span></td>
+              </tr>
+              <tr>
+                <td><strong>Random Forest (SMOTE)</strong></td>
+                <td>89.2%</td>
+                <td>86.9%</td>
+                <td>88.4%</td>
+                <td>87.6%</td>
+                <td>0.915</td>
+                <td><span class="badge badge-neutral">Archived</span></td>
+              </tr>
+              <tr>
+                <td><strong>Logistic Regression Baseline</strong></td>
+                <td>81.3%</td>
+                <td>76.5%</td>
+                <td>72.1%</td>
+                <td>74.2%</td>
+                <td>0.842</td>
+                <td><span class="badge badge-neutral">Baseline</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offers Catalog — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge">Manager</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar">MV</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Marcus Vance</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot"></span><span id="sidebar-user-role">Retention Manager</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Operations</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">Dashboard</span></a></li>
+          <li class="nav-item"><a href="risk-queue.html" class="nav-link"><i class="nav-icon fas fa-triangle-exclamation" style="color:var(--critical);"></i><span class="nav-text">Risk Queue</span><span class="nav-badge badge-critical">241</span></a></li>
+          <li class="nav-item"><a href="customers.html" class="nav-link"><i class="nav-icon fas fa-users"></i><span class="nav-text">Customers</span></a></li>
+          <li class="nav-item"><a href="cases.html" class="nav-link"><i class="nav-icon fas fa-briefcase"></i><span class="nav-text">Retention Cases</span></a></li>
+          <li class="nav-item"><a href="assignments.html" class="nav-link"><i class="nav-icon fas fa-user-check"></i><span class="nav-text">Case Assignment</span></a></li>
+        </ul>
+
+        <div class="nav-group-title">Team & Analytics</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="agents.html" class="nav-link"><i class="nav-icon fas fa-headset"></i><span class="nav-text">Retention Agents</span></a></li>
+          <li class="nav-item"><a href="offers.html" class="nav-link active"><i class="nav-icon fas fa-tags"></i><span class="nav-text">Offers Catalog</span></a></li>
+          <li class="nav-item"><a href="followups.html" class="nav-link"><i class="nav-icon fas fa-calendar-check"></i><span class="nav-text">Follow-ups</span></a></li>
+          <li class="nav-item"><a href="analytics.html" class="nav-link"><i class="nav-icon fas fa-chart-line"></i><span class="nav-text">Analytics</span></a></li>
+          <li class="nav-item"><a href="reports.html" class="nav-link"><i class="nav-icon fas fa-file-invoice"></i><span class="nav-text">Reports</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar">MV</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Marcus Vance</span>
+                <span class="user-meta-role" id="header-user-role">Retention Manager</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Management</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Retention Offers</span>
+            </div>
+            <h1 class="page-title">Counterfactual Retention Offers Catalog</h1>
+            <p class="page-subtitle">Prescriptive incentive rules, discount formulas, and customer commitment requirements.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" onclick="showToast('info', 'Add Offer', 'Opening offer builder modal...')"><i class="fas fa-plus"></i> Create New Incentive Rule</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div class="table-toolbar">
+            <h3 class="card-title"><i class="fas fa-gift" style="color:var(--primary);"></i> Active Prescriptive Offers</h3>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Offer ID</th>
+                <th>Offer Strategy Name</th>
+                <th>Incentive / Discount Rule</th>
+                <th>Commitment Requirement</th>
+                <th>Target Risk Level</th>
+                <th>Status</th>
+                <th>Accepted Count</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="offers-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tbody = document.getElementById("offers-tbody");
+      if (tbody) {
+        tbody.innerHTML = RetainIQData.offers.map(o => `
+          <tr>
+            <td><code>${o.id}</code></td>
+            <td><strong>${o.name}</strong></td>
+            <td><strong style="color:var(--success);">${o.discount}</strong></td>
+            <td>${o.requirement}</td>
+            <td><span class="badge badge-warning">${o.targetRisk}</span></td>
+            <td><span class="badge badge-success"><i class="fas fa-check"></i> ${o.status}</span></td>
+            <td><strong>${o.acceptedCount}</strong> accepted</td>
+            <td style="text-align:right;">
+              <button class="btn btn-secondary btn-sm" onclick="showToast('info', 'Offer Rule', 'Rule target: ${o.targetRisk}')"><i class="fas fa-eye"></i> Details</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+    });
+  </script>
+</body>
+</html>

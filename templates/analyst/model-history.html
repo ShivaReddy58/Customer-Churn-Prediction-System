@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model History — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge" style="background:#f3e8ff; color:#7e22ce;">Analyst</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar" style="background:#7e22ce;">ER</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Dr. Elena Rostova</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot" style="background:#7e22ce;"></span><span id="sidebar-user-role">Data Analyst</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Data Science & ML</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">Analytics Overview</span></a></li>
+          <li class="nav-item"><a href="datasets.html" class="nav-link"><i class="nav-icon fas fa-database"></i><span class="nav-text">Dataset Management</span></a></li>
+          <li class="nav-item"><a href="train-model.html" class="nav-link"><i class="nav-icon fas fa-microchip"></i><span class="nav-text">Train Model Wizard</span></a></li>
+          <li class="nav-item"><a href="evaluation.html" class="nav-link"><i class="nav-icon fas fa-chart-column"></i><span class="nav-text">Model Evaluation</span></a></li>
+          <li class="nav-item"><a href="feature-analysis.html" class="nav-link"><i class="nav-icon fas fa-network-wired"></i><span class="nav-text">Feature Importance</span></a></li>
+        </ul>
+
+        <div class="nav-group-title">Batch & Segmentation</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="bulk-prediction.html" class="nav-link"><i class="nav-icon fas fa-layer-group"></i><span class="nav-text">Bulk Prediction</span></a></li>
+          <li class="nav-item"><a href="segmentation.html" class="nav-link"><i class="nav-icon fas fa-cubes"></i><span class="nav-text">Customer Segments</span></a></li>
+          <li class="nav-item"><a href="model-history.html" class="nav-link active"><i class="nav-icon fas fa-clock-rotate-left"></i><span class="nav-text">Model History</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar" style="background:#7e22ce;">ER</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Dr. Elena Rostova</span>
+                <span class="user-meta-role" id="header-user-role">Data Analyst</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Data Science</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Model History</span>
+            </div>
+            <h1 class="page-title">Historical ML Model Training Archive</h1>
+            <p class="page-subtitle">Historical audit trail of all trained classifier versions, datasets used, and accuracy benchmarks.</p>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Model ID</th>
+                <th>Model Name</th>
+                <th>Version</th>
+                <th>Trained On</th>
+                <th>Accuracy</th>
+                <th>ROC-AUC</th>
+                <th>Status</th>
+                <th>Deployment Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>MOD-ENS-04</code></td>
+                <td><strong>Voting Ensemble (RF + GB + LR)</strong></td>
+                <td><span class="badge badge-neutral">v4.2.0</span></td>
+                <td>7,043 Telco records</td>
+                <td><strong>92.8%</strong></td>
+                <td><strong style="color:var(--primary);">0.946</strong></td>
+                <td><span class="badge badge-success">Active Production</span></td>
+                <td>2026-08-01</td>
+              </tr>
+              <tr>
+                <td><code>MOD-GB-03</code></td>
+                <td><strong>Gradient Boosting Classifier</strong></td>
+                <td><span class="badge badge-neutral">v3.1.2</span></td>
+                <td>7,043 Telco records</td>
+                <td>90.5%</td>
+                <td>0.928</td>
+                <td><span class="badge badge-info">Candidate</span></td>
+                <td>2026-07-15</td>
+              </tr>
+              <tr>
+                <td><code>MOD-RF-02</code></td>
+                <td><strong>Random Forest (SMOTE)</strong></td>
+                <td><span class="badge badge-neutral">v2.8.0</span></td>
+                <td>7,043 Telco records</td>
+                <td>89.2%</td>
+                <td>0.915</td>
+                <td><span class="badge badge-neutral">Archived</span></td>
+                <td>2026-06-10</td>
+              </tr>
+              <tr>
+                <td><code>MOD-LR-01</code></td>
+                <td><strong>Logistic Regression Baseline</strong></td>
+                <td><span class="badge badge-neutral">v1.0.0</span></td>
+                <td>7,043 Telco records</td>
+                <td>81.3%</td>
+                <td>0.842</td>
+                <td><span class="badge badge-neutral">Baseline</span></td>
+                <td>2026-05-01</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer 360 & Counterfactual Analysis — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="../admin/dashboard.html" class="brand-logo" id="shared-brand-link">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge">Workspace</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar">US</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">User</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot"></span><span id="sidebar-user-role">Role</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Navigation</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#" id="dynamic-back-dashboard" class="nav-link"><i class="nav-icon fas fa-arrow-left"></i><span class="nav-text">Back to Dashboard</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar">US</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">User</span>
+                <span class="user-meta-role" id="header-user-role">Role</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Customer Management</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;" id="cust-header-id">CUST-10842</span>
+            </div>
+            <h1 class="page-title" id="cust-header-name">Priya Sharma</h1>
+            <p class="page-subtitle">Comprehensive Customer 360 telemetry, SHAP risk drivers, and prescriptive offer simulator.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" onclick="window.history.back()"><i class="fas fa-arrow-left"></i> Back</button>
+          </div>
+        </div>
+
+        <!-- Customer Summary Header Card -->
+        <div class="card" style="margin-bottom:1.75rem;">
+          <div class="card-body">
+            <div style="display:grid; grid-template-columns: auto 1fr auto; gap:1.75rem; align-items:center;">
+              <div class="user-avatar" style="width:72px; height:72px; font-size:1.75rem;" id="cust-avatar-large">PS</div>
+              
+              <div>
+                <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.4rem;">
+                  <h2 style="font-size:1.4rem; font-weight:800; color:var(--text-primary);" id="cust-name-title">Priya Sharma</h2>
+                  <span class="badge badge-critical" id="cust-priority-badge">CRITICAL PRIORITY</span>
+                  <span class="badge badge-info" id="cust-value-badge">HIGH VALUE</span>
+                </div>
+                <div style="font-size:0.88rem; color:var(--text-secondary); display:flex; gap:1.5rem; flex-wrap:wrap;">
+                  <span>Customer ID: <code id="cust-id-code">CUST-10842</code></span>
+                  <span>Tenure: <strong id="cust-tenure-text">2 months</strong></span>
+                  <span>Contract: <strong id="cust-contract-text">Month-to-Month</strong></span>
+                  <span>Monthly Charges: <strong id="cust-monthly-text">$89.85/mo</strong></span>
+                </div>
+              </div>
+
+              <!-- Risk Score Box -->
+              <div style="text-align:right; background:var(--danger-bg); padding:1.25rem 1.75rem; border-radius:var(--radius-lg); border:1px solid var(--danger-border);">
+                <div style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:var(--danger-text); margin-bottom:0.25rem;">Predicted Churn Probability</div>
+                <div style="font-size:2.25rem; font-weight:800; color:var(--critical); line-height:1;" id="cust-prob-text">88.4%</div>
+                <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:0.4rem;" id="cust-deadline-text">Contact Deadline: Aug 18 (Today)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-grid-2" style="grid-template-columns: 1fr 1fr; margin-bottom:1.75rem;">
+          <!-- Key Risk Drivers -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fas fa-triangle-exclamation" style="color:var(--critical);"></i> Primary Churn Risk Factors</h3>
+            </div>
+            <div class="card-body">
+              <div style="display:flex; flex-direction:column; gap:0.75rem;" id="cust-factors-list">
+                <div style="display:flex; justify-content:space-between; padding:0.6rem 0.85rem; background:var(--danger-bg); border-radius:var(--radius-md);">
+                  <span><i class="fas fa-circle-exclamation" style="color:var(--critical); margin-right:0.5rem;"></i> Month-to-Month Contract Type</span>
+                  <strong style="color:var(--critical);">+38% Risk Contribution</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding:0.6rem 0.85rem; background:var(--danger-bg); border-radius:var(--radius-md);">
+                  <span><i class="fas fa-wifi" style="color:var(--critical); margin-right:0.5rem;"></i> Fiber Optic Internet Without Tech Support</span>
+                  <strong style="color:var(--critical);">+24% Risk Contribution</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding:0.6rem 0.85rem; background:var(--warning-bg); border-radius:var(--radius-md);">
+                  <span><i class="fas fa-credit-card" style="color:var(--warning-text); margin-right:0.5rem;"></i> Electronic Check Payment Method</span>
+                  <strong style="color:var(--warning-text);">+14% Risk Contribution</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding:0.6rem 0.85rem; background:var(--warning-bg); border-radius:var(--radius-md);">
+                  <span><i class="fas fa-dollar-sign" style="color:var(--warning-text); margin-right:0.5rem;"></i> High Monthly Charges ($89.85/mo)</span>
+                  <strong style="color:var(--warning-text);">+12% Risk Contribution</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prescriptive Counterfactual Offers -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fas fa-wand-magic-sparkles" style="color:var(--primary);"></i> Recommended Counterfactual Offers</h3>
+            </div>
+            <div class="card-body">
+              <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div style="padding:1rem; border:1px solid var(--primary-100); background:var(--primary-light); border-radius:var(--radius-md);">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+                    <strong style="font-size:0.95rem; color:var(--text-primary);">Annual Contract Saver (20% Off)</strong>
+                    <span class="badge badge-success">Rec. Risk: 42%</span>
+                  </div>
+                  <p style="font-size:0.82rem; color:var(--text-secondary);">Switch to 1-Year contract with a 20% monthly rate lock ($71.88/mo).</p>
+                  <button class="btn btn-primary btn-sm" style="margin-top:0.5rem;" onclick="selectOffer('Annual Contract Saver (20% Off)')">Apply This Offer</button>
+                </div>
+
+                <div style="padding:1rem; border:1px solid var(--border-light); background:var(--surface); border-radius:var(--radius-md);">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+                    <strong style="font-size:0.95rem; color:var(--text-primary);">Tech Support & Security Bundle ($0)</strong>
+                    <span class="badge badge-info">Rec. Risk: 61%</span>
+                  </div>
+                  <p style="font-size:0.82rem; color:var(--text-secondary);">Add 24/7 Tech Support and Online Security for 6 months at no charge.</p>
+                  <button class="btn btn-secondary btn-sm" style="margin-top:0.5rem;" onclick="selectOffer('Tech Support & Security Bundle ($0)')">Apply This Offer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Counterfactual Simulator -->
+        <div class="card" style="margin-bottom:1.75rem;">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title"><i class="fas fa-sliders" style="color:var(--primary);"></i> Interactive Counterfactual Risk Simulator</h3>
+              <p class="card-subtitle">Adjust service parameters in real-time to simulate predicted churn risk reduction</p>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:var(--text-muted);">Simulated Risk</span>
+              <div style="font-size:1.75rem; font-weight:800; color:var(--success);" id="simulated-prob-display">42.1%</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label">Contract Commitment</label>
+                <select class="form-select" id="sim-contract" onchange="runRiskSimulation()">
+                  <option value="Month-to-month">Month-to-Month (Current)</option>
+                  <option value="One year" selected>1-Year Contract (-32% Risk)</option>
+                  <option value="Two year">2-Year Contract (-48% Risk)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Tech Support Service</label>
+                <select class="form-select" id="sim-tech-support" onchange="runRiskSimulation()">
+                  <option value="No">No Tech Support (Current)</option>
+                  <option value="Yes" selected>Add Tech Support (-15% Risk)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Payment Method</label>
+                <select class="form-select" id="sim-payment" onchange="runRiskSimulation()">
+                  <option value="Electronic check">Electronic Check (Current)</option>
+                  <option value="Bank transfer (automatic)" selected>Auto Bank Transfer (-12% Risk)</option>
+                  <option value="Credit card (automatic)">Auto Credit Card (-10% Risk)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action / Case Update Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-clipboard-check" style="color:var(--primary);"></i> Record Retention Intervention & Outcome</h3>
+          </div>
+          <div class="card-body">
+            <form id="record-outcome-form" onsubmit="handleSaveOutcome(event)">
+              <div class="form-grid-3" style="margin-bottom:1rem;">
+                <div class="form-group">
+                  <label class="form-label">Case Status</label>
+                  <select class="form-select" id="outcome-case-status">
+                    <option value="CONTACTED">CONTACTED (In Progress)</option>
+                    <option value="OFFERED">OFFERED (Pending Acceptance)</option>
+                    <option value="RETAINED" selected>RETAINED (Customer Accepted Offer)</option>
+                    <option value="CHURNED">CHURNED (Customer Declined)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Selected Retention Offer</label>
+                  <input type="text" class="form-control" id="outcome-selected-offer" placeholder="Select offer or type custom..." value="Annual Contract Saver (20% Off)">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Next Scheduled Follow-up</label>
+                  <input type="date" class="form-control" id="outcome-followup-date">
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:1.5rem;">
+                <label class="form-label">Agent Intervention Notes</label>
+                <textarea class="form-control" rows="3" id="outcome-notes" placeholder="Summarize call highlights, customer response, and contractual commitments..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-save"></i> Save Retention Outcome</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    let currentCustomer = null;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const custId = urlParams.get("id") || "CUST-10842";
+
+      const custs = await RetainIQApi.getCustomers();
+      currentCustomer = custs.find(c => c.id === custId) || custs[0];
+
+      renderCustomerProfile(currentCustomer);
+      runRiskSimulation();
+    });
+
+    function renderCustomerProfile(c) {
+      document.getElementById("cust-header-id").innerText = c.id;
+      document.getElementById("cust-header-name").innerText = c.name;
+      document.getElementById("cust-name-title").innerText = c.name;
+      document.getElementById("cust-avatar-large").innerText = c.avatar || "CS";
+      document.getElementById("cust-id-code").innerText = c.id;
+      document.getElementById("cust-tenure-text").innerText = `${c.tenure} months`;
+      document.getElementById("cust-contract-text").innerText = c.contract;
+      document.getElementById("cust-monthly-text").innerText = `$${c.monthlyCharges.toFixed(2)}/mo`;
+      document.getElementById("cust-prob-text").innerText = `${c.churnProbability}%`;
+      document.getElementById("cust-deadline-text").innerText = `Contact Deadline: ${c.suggestedDeadline}`;
+
+      document.getElementById("cust-priority-badge").className = `badge badge-${c.retentionPriority.toLowerCase()}`;
+      document.getElementById("cust-priority-badge").innerText = `${c.retentionPriority} PRIORITY`;
+    }
+
+    function selectOffer(offerName) {
+      document.getElementById("outcome-selected-offer").value = offerName;
+      showToast("info", "Offer Selected", `Selected "${offerName}" for recording outcome.`);
+    }
+
+    function runRiskSimulation() {
+      if (!currentCustomer) return;
+      let baseProb = currentCustomer.churnProbability;
+
+      const contract = document.getElementById("sim-contract").value;
+      const tech = document.getElementById("sim-tech-support").value;
+      const pay = document.getElementById("sim-payment").value;
+
+      if (contract === "One year") baseProb -= 28;
+      if (contract === "Two year") baseProb -= 42;
+      if (tech === "Yes") baseProb -= 14;
+      if (pay.includes("automatic")) baseProb -= 10;
+
+      baseProb = Math.max(12.4, Math.min(95.0, baseProb));
+      document.getElementById("simulated-prob-display").innerText = `${baseProb.toFixed(1)}%`;
+    }
+
+    async function handleSaveOutcome(e) {
+      e.preventDefault();
+      const status = document.getElementById("outcome-case-status").value;
+      const offer = document.getElementById("outcome-selected-offer").value;
+      const notes = document.getElementById("outcome-notes").value;
+
+      if (currentCustomer) {
+        currentCustomer.caseStatus = status;
+        const custs = await RetainIQApi.getCustomers();
+        const idx = custs.findIndex(c => c.id === currentCustomer.id);
+        if (idx !== -1) {
+          custs[idx].caseStatus = status;
+          localStorage.setItem("retainiq_customers", JSON.stringify(custs));
+        }
+      }
+
+      await RetainIQApi.logAction("Retention Intervention Recorded", "Case Management", `${currentCustomer.id} - ${status} (${offer})`);
+      showToast("success", "Outcome Saved", `Case updated to ${status} for ${currentCustomer.name}.`);
+    }
+  </script>
+</body>
+</html>

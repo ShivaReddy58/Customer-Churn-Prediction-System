@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Segmentation — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge" style="background:#f3e8ff; color:#7e22ce;">Analyst</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar" style="background:#7e22ce;">ER</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Dr. Elena Rostova</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot" style="background:#7e22ce;"></span><span id="sidebar-user-role">Data Analyst</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Data Science & ML</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">Analytics Overview</span></a></li>
+          <li class="nav-item"><a href="datasets.html" class="nav-link"><i class="nav-icon fas fa-database"></i><span class="nav-text">Dataset Management</span></a></li>
+          <li class="nav-item"><a href="train-model.html" class="nav-link"><i class="nav-icon fas fa-microchip"></i><span class="nav-text">Train Model Wizard</span></a></li>
+          <li class="nav-item"><a href="evaluation.html" class="nav-link"><i class="nav-icon fas fa-chart-column"></i><span class="nav-text">Model Evaluation</span></a></li>
+          <li class="nav-item"><a href="feature-analysis.html" class="nav-link"><i class="nav-icon fas fa-network-wired"></i><span class="nav-text">Feature Importance</span></a></li>
+        </ul>
+
+        <div class="nav-group-title">Batch & Segmentation</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="bulk-prediction.html" class="nav-link"><i class="nav-icon fas fa-layer-group"></i><span class="nav-text">Bulk Prediction</span></a></li>
+          <li class="nav-item"><a href="segmentation.html" class="nav-link active"><i class="nav-icon fas fa-cubes"></i><span class="nav-text">Customer Segments</span></a></li>
+          <li class="nav-item"><a href="model-history.html" class="nav-link"><i class="nav-icon fas fa-clock-rotate-left"></i><span class="nav-text">Model History</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar" style="background:#7e22ce;">ER</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Dr. Elena Rostova</span>
+                <span class="user-meta-role" id="header-user-role">Data Analyst</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Segmentation</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Customer Segments</span>
+            </div>
+            <h1 class="page-title">Risk vs Value Cohort Segmentation</h1>
+            <p class="page-subtitle">Algorithmic clustering of subscriber accounts by lifetime value, churn risk, and contract tenure.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="card" style="border-top:4px solid var(--critical);">
+            <div class="card-body">
+              <span class="badge badge-critical" style="margin-bottom:0.5rem;">Highest Priority</span>
+              <h3 style="font-size:1.15rem; font-weight:700;">Critical High-Value</h3>
+              <p style="font-size:0.85rem; color:var(--text-secondary); margin:0.4rem 0 1rem 0;">241 accounts • $85+/mo • 92.4% avg churn risk</p>
+              <a href="../manager/risk-queue.html" class="btn btn-danger btn-sm">Target Cohort</a>
+            </div>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--warning);">
+            <div class="card-body">
+              <span class="badge badge-high" style="margin-bottom:0.5rem;">High Priority</span>
+              <h3 style="font-size:1.15rem; font-weight:700;">Critical Standard-Value</h3>
+              <p style="font-size:0.85rem; color:var(--text-secondary); margin:0.4rem 0 1rem 0;">316 accounts • $45–$84/mo • 88.5% avg risk</p>
+              <a href="../manager/risk-queue.html" class="btn btn-secondary btn-sm">Target Cohort</a>
+            </div>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--primary);">
+            <div class="card-body">
+              <span class="badge badge-info" style="margin-bottom:0.5rem;">At-Risk Tenured</span>
+              <h3 style="font-size:1.15rem; font-weight:700;">High-Risk Loyal Customers</h3>
+              <p style="font-size:0.85rem; color:var(--text-secondary); margin:0.4rem 0 1rem 0;">142 accounts • 24+ mos tenure • Month-to-Month contract</p>
+              <a href="../manager/risk-queue.html" class="btn btn-secondary btn-sm">Target Cohort</a>
+            </div>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--accent);">
+            <div class="card-body">
+              <span class="badge badge-warning" style="margin-bottom:0.5rem;">Onboarding Friction</span>
+              <h3 style="font-size:1.15rem; font-weight:700;">New High-Risk Customers</h3>
+              <p style="font-size:0.85rem; color:var(--text-secondary); margin:0.4rem 0 1rem 0;">198 accounts • 0–6 mos tenure • Fiber Optic without Tech Support</p>
+              <a href="../manager/risk-queue.html" class="btn btn-secondary btn-sm">Target Cohort</a>
+            </div>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--success);">
+            <div class="card-body">
+              <span class="badge badge-success" style="margin-bottom:0.5rem;">Low Risk</span>
+              <h3 style="font-size:1.15rem; font-weight:700;">Stable High-Value</h3>
+              <p style="font-size:0.85rem; color:var(--text-secondary); margin:0.4rem 0 1rem 0;">1,240 accounts • 2-year contract • Auto Bank Pay</p>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('info', 'Cohort Status', 'Stable retention cohort.')">View Stats</button>
+            </div>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--text-muted);">
+            <div class="card-body">
+              <span class="badge badge-neutral" style="margin-bottom:0.5rem;">Anchor Cohort</span>
+              <h3 style="font-size:1.15rem; font-weight:700;">Low-Risk Long-Term</h3>
+              <p style="font-size:0.85rem; color:var(--text-secondary); margin:0.4rem 0 1rem 0;">2,410 accounts • 48+ mos tenure • Low churn risk (&lt;20%)</p>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('info', 'Cohort Status', 'Anchor cohort.')">View Stats</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

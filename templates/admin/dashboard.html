@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge">Admin</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar">SJ</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Sarah Jenkins</div>
+          <div class="sidebar-user-role">
+            <span class="role-badge-dot"></span>
+            <span id="sidebar-user-role">Super Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Administration</div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="dashboard.html" class="nav-link active">
+              <i class="nav-icon fas fa-gauge-high"></i>
+              <span class="nav-text">Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="users.html" class="nav-link">
+              <i class="nav-icon fas fa-users-gear"></i>
+              <span class="nav-text">User Management</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="roles.html" class="nav-link">
+              <i class="nav-icon fas fa-shield-halved"></i>
+              <span class="nav-text">Roles & Permissions</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="departments.html" class="nav-link">
+              <i class="nav-icon fas fa-building"></i>
+              <span class="nav-text">Departments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="customers.html" class="nav-link">
+              <i class="nav-icon fas fa-address-book"></i>
+              <span class="nav-text">Customers</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-group-title">AI & Governance</div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="models.html" class="nav-link">
+              <i class="nav-icon fas fa-brain"></i>
+              <span class="nav-text">AI Models</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="settings.html" class="nav-link">
+              <i class="nav-icon fas fa-sliders"></i>
+              <span class="nav-text">System Settings</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="audit-logs.html" class="nav-link">
+              <i class="nav-icon fas fa-clipboard-list"></i>
+              <span class="nav-text">Audit Logs</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="reports.html" class="nav-link">
+              <i class="nav-icon fas fa-file-invoice"></i>
+              <span class="nav-text">Reports</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn">
+          <i class="fas fa-arrow-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn">
+            <i class="fas fa-bell"></i>
+            <span class="notification-dot" id="notification-unread-dot"></span>
+          </button>
+
+          <!-- Notification Dropdown -->
+          <div class="dropdown-menu" id="notification-dropdown-menu" style="width:340px; right:60px;">
+            <div style="padding:0.75rem 1rem; border-bottom:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center;">
+              <strong>System Alerts</strong>
+              <a href="audit-logs.html" style="font-size:0.75rem; color:var(--primary);">View All</a>
+            </div>
+            <div style="padding:0.5rem 1rem; font-size:0.82rem; border-bottom:1px solid var(--border-light);">
+              <div style="font-weight:600; color:var(--critical);">Model Threshold Review</div>
+              <div style="color:var(--text-secondary); font-size:0.75rem;">Quarterly review scheduled for Voting Ensemble v4.2</div>
+            </div>
+            <div style="padding:0.5rem 1rem; font-size:0.82rem;">
+              <div style="font-weight:600; color:var(--text-primary);">24 Unassigned Critical Cases</div>
+              <div style="color:var(--text-secondary); font-size:0.75rem;">Manager queue requires load balancing</div>
+            </div>
+          </div>
+
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar">SJ</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Sarah Jenkins</span>
+                <span class="user-meta-role" id="header-user-role">Super Admin</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem; color:var(--text-muted);"></i>
+            </button>
+
+            <div class="dropdown-menu" id="profile-dropdown-menu">
+              <a href="../shared/profile.html" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
+              <a href="settings.html" class="dropdown-item"><i class="fas fa-gear"></i> System Settings</a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item" style="color:var(--danger);" onclick="RetainIQAuth.handleLogout()"><i class="fas fa-arrow-right-from-bracket"></i> Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Administration</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">System Overview</span>
+            </div>
+            <h1 class="page-title">Super Admin Command Dashboard</h1>
+            <p class="page-subtitle">Global system telemetry, role distributions, AI pipeline health, and security governance.</p>
+          </div>
+          <div class="page-actions">
+            <a href="users.html" class="btn btn-primary"><i class="fas fa-user-plus"></i> Add New User</a>
+            <a href="audit-logs.html" class="btn btn-secondary"><i class="fas fa-download"></i> Export Audit Trail</a>
+          </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="kpi-grid kpi-grid-6">
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Total Users</span>
+              <div class="kpi-icon kpi-icon-primary"><i class="fas fa-users"></i></div>
+            </div>
+            <div class="kpi-value" id="kpi-total-users">9</div>
+            <div class="kpi-bottom">
+              <span class="kpi-change positive"><i class="fas fa-circle-check"></i> 8 Active</span>
+              <span style="color:var(--text-muted);">5 Roles</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Customers</span>
+              <div class="kpi-icon kpi-icon-info"><i class="fas fa-address-book"></i></div>
+            </div>
+            <div class="kpi-value">7,043</div>
+            <div class="kpi-bottom">
+              <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +4.2%</span>
+              <span style="color:var(--text-muted);">This month</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Critical Churn</span>
+              <div class="kpi-icon kpi-icon-critical"><i class="fas fa-triangle-exclamation"></i></div>
+            </div>
+            <div class="kpi-value" style="color:var(--critical);">241</div>
+            <div class="kpi-bottom">
+              <span class="kpi-change negative"><i class="fas fa-arrow-up"></i> +12</span>
+              <span style="color:var(--text-muted);">Needs Tier A</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Open Cases</span>
+              <div class="kpi-icon kpi-icon-warning"><i class="fas fa-briefcase"></i></div>
+            </div>
+            <div class="kpi-value">18</div>
+            <div class="kpi-bottom">
+              <span class="kpi-change neutral">5 Unassigned</span>
+              <span style="color:var(--text-muted);">In Queue</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">AI Accuracy</span>
+              <div class="kpi-icon kpi-icon-success"><i class="fas fa-bullseye"></i></div>
+            </div>
+            <div class="kpi-value" style="color:var(--success);">92.8%</div>
+            <div class="kpi-bottom">
+              <span class="kpi-change positive"><i class="fas fa-shield"></i> 0.946 AUC</span>
+              <span style="color:var(--text-muted);">v4.2.0</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-title">Retention Rate</span>
+              <div class="kpi-icon kpi-icon-primary"><i class="fas fa-arrow-trend-up"></i></div>
+            </div>
+            <div class="kpi-value" style="color:var(--primary);">71.4%</div>
+            <div class="kpi-bottom">
+              <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +3.8%</span>
+              <span style="color:var(--text-muted);">vs last quarter</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row 1 -->
+        <div class="chart-grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title"><i class="fas fa-shield-alt" style="color:var(--primary);"></i> User Authority Distribution</h3>
+                <p class="card-subtitle">Breakdown of system users across 5 RBAC access tiers</p>
+              </div>
+              <span class="badge badge-info">Level 1–5</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-wrapper">
+                <canvas id="admin-roles-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title"><i class="fas fa-chart-pie" style="color:var(--warning);"></i> Customer Churn Risk Tiers</h3>
+                <p class="card-subtitle">Distribution of active customer accounts by predicted risk</p>
+              </div>
+              <span class="badge badge-neutral">7,043 Total</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-wrapper">
+                <canvas id="admin-risk-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row 2 -->
+        <div class="chart-grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title"><i class="fas fa-chart-line" style="color:var(--success);"></i> Monthly Retention Outcomes</h3>
+                <p class="card-subtitle">Successfully retained vs churned accounts over the past 8 months</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-wrapper">
+                <canvas id="admin-retention-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title"><i class="fas fa-bars-progress" style="color:var(--primary);"></i> Case Status Overview</h3>
+                <p class="card-subtitle">Current distribution of active customer retention cases</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-wrapper">
+                <canvas id="admin-cases-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Activity & Critical Alerts -->
+        <div class="chart-grid-3">
+          <!-- Recent Activity -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fas fa-clock-rotate-left"></i> Recent System Activity</h3>
+              <a href="audit-logs.html" class="btn btn-secondary btn-sm">Full Audit Trail</a>
+            </div>
+            <div class="card-body" style="padding:0;">
+              <div class="table-container" style="border:none; box-shadow:none;">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>User</th>
+                      <th>Action</th>
+                      <th>Module</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-recent-logs-tbody">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Critical Alerts -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fas fa-bell" style="color:var(--critical);"></i> Critical Alerts</h3>
+              <span class="badge badge-critical">3 Active</span>
+            </div>
+            <div class="card-body" style="display:flex; flex-direction:column; gap:1rem;">
+              <div style="padding:1rem; background:var(--critical-bg); border:1px solid var(--critical-border); border-radius:var(--radius-md);">
+                <div style="font-weight:700; color:var(--critical-text); font-size:0.85rem; display:flex; align-items:center; gap:0.4rem;">
+                  <i class="fas fa-exclamation-triangle"></i> 24 Unassigned Critical Cases
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:0.25rem;">
+                  Critical priority customers require assignment to Tier A retention specialists.
+                </div>
+                <a href="../manager/assignments.html" class="btn btn-danger btn-sm" style="margin-top:0.6rem;">Assign Now</a>
+              </div>
+
+              <div style="padding:1rem; background:var(--warning-bg); border:1px solid var(--warning-border); border-radius:var(--radius-md);">
+                <div style="font-weight:700; color:var(--warning-text); font-size:0.85rem; display:flex; align-items:center; gap:0.4rem;">
+                  <i class="fas fa-microchip"></i> Model Validation Required
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:0.25rem;">
+                  Quarterly drift validation benchmark scheduled for Voting Ensemble v4.2.0.
+                </div>
+                <a href="models.html" class="btn btn-secondary btn-sm" style="margin-top:0.6rem;">Review Model</a>
+              </div>
+
+              <div style="padding:1rem; background:var(--surface-secondary); border:1px solid var(--border); border-radius:var(--radius-md);">
+                <div style="font-weight:700; color:var(--text-primary); font-size:0.85rem; display:flex; align-items:center; gap:0.4rem;">
+                  <i class="fas fa-shield"></i> Security Audit Log
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:0.25rem;">
+                  Zero security breaches detected in the last 30 operational days.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div>RetainIQ AI v4.2.0 — Enterprise Churn Prediction & Retention Platform</div>
+        <div>Security Protocol: RBAC Enabled • Audit Logging Active</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/validation.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      // 1. Roles Doughnut
+      const rolesCtx = document.getElementById("admin-roles-chart");
+      if (rolesCtx) {
+        new Chart(rolesCtx, {
+          type: "doughnut",
+          data: {
+            labels: ["Super Admin", "Retention Manager", "Data Analyst", "Retention Agent", "Auditor"],
+            datasets: [{
+              data: [1, 1, 1, 5, 1],
+              backgroundColor: ["#6366f1", "#0284c7", "#8b5cf6", "#10b981", "#64748b"]
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "65%",
+            plugins: { legend: { position: "bottom", labels: { boxWidth: 12 } } }
+          }
+        });
+      }
+
+      // 2. Risk Doughnut
+      RetainIQCharts.createRiskDoughnut("admin-risk-chart", [241, 728, 1284, 4790]);
+
+      // 3. Retention Multi-Line
+      RetainIQCharts.createRetentionLineChart("admin-retention-chart");
+
+      // 4. Case Status Bar
+      RetainIQCharts.createCaseStatusBarChart("admin-cases-chart");
+
+      // 5. Populate Recent Logs
+      const logs = await RetainIQApi.getAuditLogs();
+      const tbody = document.getElementById("admin-recent-logs-tbody");
+      if (tbody) {
+        tbody.innerHTML = logs.slice(0, 5).map(l => `
+          <tr>
+            <td style="font-size:0.8rem; color:var(--text-muted);">${l.timestamp ? (l.timestamp.includes(" ") ? l.timestamp.split(" ")[1] : l.timestamp.substring(11, 16)) : (l.created_at ? l.created_at.substring(11, 16) : "Recent")}</td>
+            <td><strong>${l.user || l.user_name || "System"}</strong></td>
+            <td>${l.action}</td>
+            <td><span class="badge badge-neutral">${l.module}</span></td>
+            <td><span class="badge badge-success"><i class="fas fa-check"></i> ${l.status || "Success"}</span></td>
+          </tr>
+        `).join("");
+      }
+    });
+  </script>
+</body>
+</html>

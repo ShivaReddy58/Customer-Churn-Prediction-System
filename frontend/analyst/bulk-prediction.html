@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Prediction — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge" style="background:#f3e8ff; color:#7e22ce;">Analyst</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar" style="background:#7e22ce;">ER</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Dr. Elena Rostova</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot" style="background:#7e22ce;"></span><span id="sidebar-user-role">Data Analyst</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Data Science & ML</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">Analytics Overview</span></a></li>
+          <li class="nav-item"><a href="datasets.html" class="nav-link"><i class="nav-icon fas fa-database"></i><span class="nav-text">Dataset Management</span></a></li>
+          <li class="nav-item"><a href="train-model.html" class="nav-link"><i class="nav-icon fas fa-microchip"></i><span class="nav-text">Train Model Wizard</span></a></li>
+          <li class="nav-item"><a href="evaluation.html" class="nav-link"><i class="nav-icon fas fa-chart-column"></i><span class="nav-text">Model Evaluation</span></a></li>
+          <li class="nav-item"><a href="feature-analysis.html" class="nav-link"><i class="nav-icon fas fa-network-wired"></i><span class="nav-text">Feature Importance</span></a></li>
+        </ul>
+
+        <div class="nav-group-title">Batch & Segmentation</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="bulk-prediction.html" class="nav-link active"><i class="nav-icon fas fa-layer-group"></i><span class="nav-text">Bulk Prediction</span></a></li>
+          <li class="nav-item"><a href="segmentation.html" class="nav-link"><i class="nav-icon fas fa-cubes"></i><span class="nav-text">Customer Segments</span></a></li>
+          <li class="nav-item"><a href="model-history.html" class="nav-link"><i class="nav-icon fas fa-clock-rotate-left"></i><span class="nav-text">Model History</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar" style="background:#7e22ce;">ER</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Dr. Elena Rostova</span>
+                <span class="user-meta-role" id="header-user-role">Data Analyst</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Batch Processing</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">Bulk Prediction</span>
+            </div>
+            <h1 class="page-title">Bulk Batch Churn Scoring Pipeline</h1>
+            <p class="page-subtitle">Batch score thousands of customer accounts simultaneously using Voting Ensemble v4.2.0.</p>
+          </div>
+        </div>
+
+        <!-- Workflow Bar -->
+        <div class="workflow-track" style="margin-bottom:1.75rem;">
+          <div class="workflow-node"><div class="workflow-step-num">Step 1</div><div class="workflow-node-title">Upload Dataset</div></div>
+          <div class="workflow-node"><div class="workflow-step-num">Step 2</div><div class="workflow-node-title">Validate Schema</div></div>
+          <div class="workflow-node"><div class="workflow-step-num">Step 3</div><div class="workflow-node-title">Analyse Customers</div></div>
+          <div class="workflow-node"><div class="workflow-step-num">Step 4</div><div class="workflow-node-title">Calculate Risk</div></div>
+          <div class="workflow-node"><div class="workflow-step-num">Step 5</div><div class="workflow-node-title">Calculate Priority</div></div>
+          <div class="workflow-node" style="border-color:var(--primary);"><div class="workflow-step-num">Step 6</div><div class="workflow-node-title">Review Results</div></div>
+        </div>
+
+        <!-- Bulk Summary Cards -->
+        <div class="kpi-grid" style="grid-template-columns: repeat(5, 1fr);">
+          <div class="kpi-card" style="background:var(--surface);">
+            <div class="kpi-title">Customers Scored</div>
+            <div class="kpi-value">5,000</div>
+          </div>
+          <div class="kpi-card" style="background:var(--critical-bg);">
+            <div class="kpi-title">Critical Risk</div>
+            <div class="kpi-value" style="color:var(--critical);">241</div>
+          </div>
+          <div class="kpi-card" style="background:var(--danger-bg);">
+            <div class="kpi-title">High Risk</div>
+            <div class="kpi-value" style="color:var(--danger);">728</div>
+          </div>
+          <div class="kpi-card" style="background:var(--warning-bg);">
+            <div class="kpi-title">Medium Risk</div>
+            <div class="kpi-value" style="color:var(--warning-text);">1,284</div>
+          </div>
+          <div class="kpi-card" style="background:var(--success-bg);">
+            <div class="kpi-title">Low Risk</div>
+            <div class="kpi-value" style="color:var(--success);">2,747</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-layer-group" style="color:var(--primary);"></i> Batch Scoring Execution Actions</h3>
+          </div>
+          <div class="card-body" style="display:flex; gap:1rem;">
+            <a href="../manager/risk-queue.html" class="btn btn-primary btn-lg"><i class="fas fa-list-check"></i> View Manager Risk Queue</a>
+            <button class="btn btn-secondary btn-lg" onclick="showToast('success', 'Exporting CSV', 'Downloading bulk_churn_scores.csv...')"><i class="fas fa-file-csv"></i> Export Scored CSV</button>
+            <button class="btn btn-outline btn-lg" onclick="showToast('success', 'Cases Generated', '241 new critical cases pushed to Manager Queue.')"><i class="fas fa-paper-plane"></i> Push to Case Queue</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

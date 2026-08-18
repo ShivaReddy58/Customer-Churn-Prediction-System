@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management — RetainIQ AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="brand-text">RetainIQ <span style="color:var(--primary);">AI</span></span>
+          <span class="brand-badge">Admin</span>
+        </a>
+        <button id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Toggle Sidebar"><i class="fas fa-bars"></i></button>
+      </div>
+
+      <div class="sidebar-user-pill">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar">SJ</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Sarah Jenkins</div>
+          <div class="sidebar-user-role"><span class="role-badge-dot"></span><span id="sidebar-user-role">Super Admin</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Administration</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="nav-icon fas fa-gauge-high"></i><span class="nav-text">Dashboard</span></a></li>
+          <li class="nav-item"><a href="users.html" class="nav-link active"><i class="nav-icon fas fa-users-gear"></i><span class="nav-text">User Management</span></a></li>
+          <li class="nav-item"><a href="roles.html" class="nav-link"><i class="nav-icon fas fa-shield-halved"></i><span class="nav-text">Roles & Permissions</span></a></li>
+          <li class="nav-item"><a href="departments.html" class="nav-link"><i class="nav-icon fas fa-building"></i><span class="nav-text">Departments</span></a></li>
+          <li class="nav-item"><a href="customers.html" class="nav-link"><i class="nav-icon fas fa-address-book"></i><span class="nav-text">Customers</span></a></li>
+        </ul>
+
+        <div class="nav-group-title">AI & Governance</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="models.html" class="nav-link"><i class="nav-icon fas fa-brain"></i><span class="nav-text">AI Models</span></a></li>
+          <li class="nav-item"><a href="settings.html" class="nav-link"><i class="nav-icon fas fa-sliders"></i><span class="nav-text">System Settings</span></a></li>
+          <li class="nav-item"><a href="audit-logs.html" class="nav-link"><i class="nav-icon fas fa-clipboard-list"></i><span class="nav-text">Audit Logs</span></a></li>
+          <li class="nav-item"><a href="reports.html" class="nav-link"><i class="nav-icon fas fa-file-invoice"></i><span class="nav-text">Reports</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn"><i class="fas fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fas fa-search header-search-icon"></i>
+            <input type="text" class="header-search-input" placeholder="Search system...">
+            <span class="search-shortcut">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="header-action-btn" id="header-notification-btn"><i class="fas fa-bell"></i><span class="notification-dot" id="notification-unread-dot"></span></button>
+          <div class="user-profile-menu">
+            <button class="user-profile-trigger" id="header-profile-trigger">
+              <div class="user-avatar" id="header-user-avatar">SJ</div>
+              <div class="user-meta">
+                <span class="user-meta-name" id="header-user-name">Sarah Jenkins</span>
+                <span class="user-meta-role" id="header-user-role">Super Admin</span>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.7rem; color:var(--text-muted);"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumbs">
+              <span>Administration</span>
+              <span class="breadcrumb-separator">/</span>
+              <span style="color:var(--text-primary); font-weight:600;">User Management</span>
+            </div>
+            <h1 class="page-title">Employee Accounts & Access Control</h1>
+            <p class="page-subtitle">Manage organization staff, assign security roles, department memberships, and agent priority tiers.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" data-modal-target="add-user-modal"><i class="fas fa-user-plus"></i> Add Employee User</button>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-container">
+          <div class="table-toolbar">
+            <div class="table-search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="users-table-search" placeholder="Search by name, ID or email...">
+            </div>
+
+            <div class="table-filters">
+              <select class="form-select" id="filter-user-role" style="width:auto; font-size:0.82rem;">
+                <option value="ALL">All Roles</option>
+                <option value="SUPER_ADMIN">Super Admin</option>
+                <option value="RETENTION_MANAGER">Retention Manager</option>
+                <option value="DATA_ANALYST">Data Analyst</option>
+                <option value="RETENTION_AGENT">Retention Agent</option>
+                <option value="AUDITOR">Auditor</option>
+              </select>
+
+              <select class="form-select" id="filter-user-status" style="width:auto; font-size:0.82rem;">
+                <option value="ALL">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+
+              <select class="form-select" id="filter-user-tier" style="width:auto; font-size:0.82rem;">
+                <option value="ALL">All Priority Tiers</option>
+                <option value="Tier A">Tier A (Senior)</option>
+                <option value="Tier B">Tier B (Standard)</option>
+                <option value="Tier C">Tier C (Junior)</option>
+              </select>
+            </div>
+          </div>
+
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Work Email</th>
+                <th>Role</th>
+                <th>Department</th>
+                <th>Priority Tier</th>
+                <th>Status</th>
+                <th>Last Login</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+
+          <div class="table-pagination">
+            <div id="users-table-info">Showing entries...</div>
+            <div class="pagination-controls" id="users-table-pagination"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add User Modal -->
+  <div class="modal-backdrop" id="add-user-modal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fas fa-user-plus" style="color:var(--primary);"></i> Add New Organization Employee</h3>
+        <button class="modal-close" data-modal-close><i class="fas fa-times"></i></button>
+      </div>
+      <form id="add-user-form">
+        <div class="modal-body">
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label">Full Name <span class="required">*</span></label>
+              <input type="text" id="new-user-name" class="form-control" placeholder="e.g. Rachel Adams" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Employee ID <span class="required">*</span></label>
+              <input type="text" id="new-user-id" class="form-control" placeholder="e.g. AGT-006" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Work Email <span class="required">*</span></label>
+              <input type="email" id="new-user-email" class="form-control" placeholder="rachel@retainiq.demo" required>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label">Role <span class="required">*</span></label>
+              <select class="form-select" id="new-user-role" required>
+                <option value="RETENTION_AGENT">Retention Agent</option>
+                <option value="RETENTION_MANAGER">Retention Manager</option>
+                <option value="DATA_ANALYST">Data Analyst</option>
+                <option value="SUPER_ADMIN">Super Admin</option>
+                <option value="AUDITOR">Auditor</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Department <span class="required">*</span></label>
+              <select class="form-select" id="new-user-dept" required>
+                <option value="Retention Operations">Retention Operations</option>
+                <option value="Customer Success">Customer Success</option>
+                <option value="Data Science & AI">Data Science & AI</option>
+                <option value="System Administration">System Administration</option>
+                <option value="Compliance & Audit">Compliance & Audit</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Agent Priority Tier <span class="required">*</span></label>
+              <select class="form-select" id="new-user-tier" required>
+                <option value="Tier A">Tier A (Senior / Critical Cases)</option>
+                <option value="Tier B">Tier B (Standard High Risk)</option>
+                <option value="Tier C">Tier C (Medium & Low Risk)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label">Initial Password <span class="required">*</span></label>
+              <input type="password" id="new-user-pwd" class="form-control" placeholder="••••••••••••" required>
+              
+              <!-- Live Password Strength Meter -->
+              <div class="password-strength-meter">
+                <div class="strength-bar-track">
+                  <div class="strength-bar-fill" id="pwd-strength-bar"></div>
+                </div>
+                <div class="strength-text">
+                  <span>Strength: <strong id="pwd-strength-label">None</strong></span>
+                  <span id="pwd-strength-hints">Min 8 chars, uppercase, symbol</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Confirm Password <span class="required">*</span></label>
+              <input type="password" id="new-user-pwd-confirm" class="form-control" placeholder="••••••••••••" required>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Create Employee Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/modals.js"></script>
+  <script src="../assets/js/validation.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/tables.js"></script>
+  <script src="../assets/js/filters.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const usersData = await RetainIQApi.getUsers();
+
+      // Initialize Universal Table Engine
+      const userTable = new RetainIQTable({
+        tableId: "userTable",
+        tbodyId: "users-tbody",
+        searchInputId: "users-table-search",
+        paginationId: "users-table-pagination",
+        infoId: "users-table-info",
+        pageSize: 6,
+        data: usersData,
+        renderRow: (u) => {
+          let roleBadge = "badge-info";
+          if (u.role === "SUPER_ADMIN") roleBadge = "badge-critical";
+          if (u.role === "RETENTION_MANAGER") roleBadge = "badge-warning";
+          if (u.role === "RETENTION_AGENT") roleBadge = "badge-success";
+
+          let tierBadge = "badge-tier-c";
+          if (u.priorityTier === "Tier A") tierBadge = "badge-tier-a";
+          if (u.priorityTier === "Tier B") tierBadge = "badge-tier-b";
+
+          return `
+            <tr>
+              <td><code>${u.id}</code></td>
+              <td>
+                <div style="display:flex; align-items:center; gap:0.6rem;">
+                  <div class="user-avatar" style="width:32px; height:32px; font-size:0.75rem;">${u.avatar || 'US'}</div>
+                  <strong>${u.name}</strong>
+                </div>
+              </td>
+              <td>${u.email}</td>
+              <td><span class="badge ${roleBadge}">${u.role.replace('_', ' ')}</span></td>
+              <td>${u.department}</td>
+              <td><span class="badge ${tierBadge}">${u.priorityTier}</span></td>
+              <td>
+                <span class="badge ${u.status === 'Active' ? 'badge-success' : 'badge-neutral'}">
+                  <span class="status-dot ${u.status === 'Active' ? 'status-dot-low' : 'status-dot-info'}"></span> ${u.status}
+                </span>
+              </td>
+              <td style="font-size:0.8rem; color:var(--text-muted);">${u.lastLogin}</td>
+              <td style="text-align:right;">
+                <button class="btn btn-secondary btn-sm" onclick="showToast('info', 'Employee Record', 'Viewing details for ${u.name}')"><i class="fas fa-eye"></i></button>
+                <button class="btn btn-outline btn-sm" onclick="confirmAction({ title: 'Deactivate Account?', message: 'Are you sure you want to deactivate ${u.name}?', confirmText: 'Deactivate', onConfirm: () => showToast('success', 'User Deactivated', '${u.name} account is now inactive') })"><i class="fas fa-ban" style="color:var(--danger);"></i></button>
+              </td>
+            </tr>
+          `;
+        }
+      });
+
+      window.userTable = userTable;
+
+      // Bind Filters
+      RetainIQFilters.bindFilters(userTable, [
+        { elementId: "filter-user-role", field: "role" },
+        { elementId: "filter-user-status", field: "status" },
+        { elementId: "filter-user-tier", field: "priorityTier" }
+      ]);
+
+      // Password Strength Listener
+      const pwdInput = document.getElementById("new-user-pwd");
+      const strengthBar = document.getElementById("pwd-strength-bar");
+      const strengthLabel = document.getElementById("pwd-strength-label");
+
+      if (pwdInput) {
+        pwdInput.addEventListener("input", (e) => {
+          const res = RetainIQValidation.calculatePasswordStrength(e.target.value);
+          strengthBar.style.width = `${res.percent}%`;
+          strengthBar.style.backgroundColor = res.color;
+          strengthLabel.innerText = res.text;
+          strengthLabel.style.color = res.color;
+        });
+      }
+
+      // Add User Form Submission
+      const form = document.getElementById("add-user-form");
+      if (form) {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!RetainIQValidation.validateForm(form)) return;
+
+          const p1 = document.getElementById("new-user-pwd").value;
+          const p2 = document.getElementById("new-user-pwd-confirm").value;
+
+          if (p1 !== p2) {
+            RetainIQValidation.showError(document.getElementById("new-user-pwd-confirm"), "Passwords do not match.");
+            return;
+          }
+
+          const newUser = {
+            id: document.getElementById("new-user-id").value.trim(),
+            name: document.getElementById("new-user-name").value.trim(),
+            email: document.getElementById("new-user-email").value.trim(),
+            role: document.getElementById("new-user-role").value,
+            department: document.getElementById("new-user-dept").value,
+            priorityTier: document.getElementById("new-user-tier").value
+          };
+
+          const created = await RetainIQApi.createUser(newUser);
+          const currentList = await RetainIQApi.getUsers();
+          userTable.setData(currentList);
+
+          RetainIQModals.close("add-user-modal");
+          showToast("success", "Employee Account Created", `${created.name} (${created.role}) has been added successfully.`);
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
