@@ -4,7 +4,7 @@
 
 ---
 
-## 🌟 System Overview
+## System Overview
 
 RetainIQ AI bridges the gap between machine learning intelligence and operational customer retention execution. The platform transforms raw customer churn predictions into operational retention cases, smart agent assignments, customer interaction logging, follow-up scheduling, and comprehensive business performance analytics.
 
