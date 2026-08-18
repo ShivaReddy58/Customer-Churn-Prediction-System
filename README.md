@@ -36,7 +36,7 @@ Audit Log Verification
 
 ---
 
-## 🛠 Technology Stack
+##  Technology Stack
 
 ### Frontend
 - **Structure**: HTML5 Semantic Elements
@@ -66,7 +66,7 @@ Audit Log Verification
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 RetainIQ-AI/
@@ -181,7 +181,7 @@ RetainIQ-AI/
 
 ---
 
-## 👥 Roles & Demo Credentials
+## Roles & Demo Credentials
 
 All demo accounts share the password: `Demo@123`
 
@@ -269,7 +269,7 @@ python app.py
 
 ---
 
-## 🧪 Running Automated Tests
+## Running Automated Tests
 
 Run the full pytest suite:
 ```bash
@@ -285,7 +285,7 @@ Tests cover:
 
 ---
 
-## 📊 Key REST API Endpoints
+## Key REST API Endpoints
 
 ### Authentication
 - `POST /api/auth/login` — Session login
@@ -322,7 +322,7 @@ Tests cover:
 
 ---
 
-## 🔒 Security & Integrity
+##  Security & Integrity
 
 1. **No Plaintext Passwords**: All user passwords are encrypted using Werkzeug's secure PBKDF2/Scrypt hash algorithms.
 2. **Server-side RBAC**: Authorization is enforced strictly on the Flask API endpoints; unauthorized requests return `403 Forbidden`.
